@@ -1,0 +1,26 @@
+﻿{{- define "main" -}}
+{{- $d := index hugo.Data .Lang -}}
+{{- $pdfURL := site.Params.cvFile | relURL -}}
+
+<section class="section surface-light page-top-section">
+  <div class="container">
+    <div data-reveal>
+      <h1 class="page-title">{{ .Title }}</h1>
+      <p class="section-lead">{{ $d.cvPage.subtitle }}</p>
+      <div class="hero-actions cv-actions">
+        <a class="btn-primary" href="{{ $pdfURL }}" download="HE_LUXI_CV.pdf">{{ $d.cvPage.downloadLabel }}</a>
+        <a class="btn-link" href="{{ $pdfURL }}" target="_blank" rel="noopener noreferrer">{{ $d.cvPage.openLabel }} ›</a>
+      </div>
+    </div>
+
+    <div class="cv-frame-wrap" data-reveal>
+      <object class="cv-frame" data="{{ $pdfURL }}#view=FitH" type="application/pdf" aria-label="Curriculum Vitae PDF">
+        <div class="cv-fallback">
+          <p>{{ $d.cvPage.fallbackText }}</p>
+          <a class="btn-primary" href="{{ $pdfURL }}" download="HE_LUXI_CV.pdf">{{ $d.cvPage.downloadLabel }}</a>
+        </div>
+      </object>
+    </div>
+  </div>
+</section>
+{{- end -}}

@@ -1,0 +1,178 @@
+﻿{{- define "main" -}}
+{{- $d := index hugo.Data .Lang -}}
+
+{{/* 1. Intro: who I am (photo, name, bio, interests, links) */}}
+<section class="section surface-light home-intro">
+  <div class="container">
+    <div class="about-split home-intro-split">
+      <div class="about-photo-col" data-reveal>
+        <img class="about-photo" src="{{ site.Params.avatar | relURL }}" alt="{{ $d.about.photoAlt }}">
+      </div>
+      <div class="about-text-col" data-reveal>
+        <h1 class="page-title home-name">{{ $d.about.heading }}</h1>
+        <p class="home-role">{{ $d.intro.role }}</p>
+        <div class="about-bio">
+          {{- range $d.about.bio }}
+          <p>{{ . }}</p>
+          {{- end }}
+        </div>
+        <div class="about-block">
+          <h2>{{ $d.about.interestsTitle }}</h2>
+          <ul class="clean-list">
+            {{- range $d.about.interests }}
+            <li>{{ . }}</li>
+            {{- end }}
+          </ul>
+        </div>
+        <div class="home-links">
+          <a class="btn-primary" href="{{ site.Params.cvFile | relURL }}" download="HE_LUXI_CV.pdf">{{ $d.intro.cv }}</a>
+          <a class="btn-link" href="mailto:{{ site.Params.email }}">{{ $d.intro.email }} ›</a>
+          <a class="btn-link" href="{{ site.Params.github }}" target="_blank" rel="noopener">GitHub ›</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+{{/* 2. Research Highlight (dark surface + interactive swarm canvas) */}}
+<section class="section surface-dark">
+  <div class="container">
+    <div class="section-head" data-reveal>
+      <div class="heading-inline">
+        <h2 class="section-title">{{ $d.researchHighlight.heading }}</h2>
+        <span class="pill-badge pill-badge-dark">{{ $d.researchHighlight.status }}</span>
+      </div>
+      <p class="thesis-headline">{{ $d.researchHighlight.thesisTitle }}</p>
+      <p class="section-lead">{{ $d.researchHighlight.summary }}</p>
+      <p class="section-cta-wrap">
+        <a class="btn-link" href="{{ "/research/" | absLangURL }}">{{ $d.researchHighlight.cta }} ›</a>
+      </p>
+    </div>
+
+    <div class="swarm-stage" data-reveal>
+      <canvas id="swarm-canvas" class="swarm-canvas" role="img" aria-label="{{ $d.researchHighlight.canvasAlt }}"></canvas>
+      <div class="swarm-legend">
+        <span class="legend-item"><span class="legend-dot legend-robot"></span>{{ $d.researchHighlight.legendRobot }}</span>
+        <span class="legend-item"><span class="legend-dot legend-beacon"></span>{{ $d.researchHighlight.legendBeacon }}</span>
+        <span class="legend-item"><span class="legend-line"></span>{{ $d.researchHighlight.legendLink }}</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+{{/* 3. At a glance (Bento grid, #f5f5f7 surface) */}}
+<section class="section surface-tinted">
+  <div class="container-wide">
+    <h2 class="section-title section-title-spaced" data-reveal>{{ $d.bento.heading }}</h2>
+    <div class="bento-grid">
+      {{- range $d.bento.cards }}
+      <div class="card bento-card{{ if .wide }} bento-wide{{ end }}" data-reveal>
+        <p class="bento-kicker">{{ .kicker }}</p>
+        <h3 class="bento-value">{{ .title }}</h3>
+        <p class="bento-desc">{{ .detail }}</p>
+      </div>
+      {{- end }}
+    </div>
+  </div>
+</section>
+
+{{/* 4. Selected projects (white surface, 3-up horizontal cards) */}}
+<section class="section surface-light">
+  <div class="container-wide">
+    <div class="section-row-head" data-reveal>
+      <h2 class="section-title">{{ $d.selectedProjects.heading }}</h2>
+      <a class="btn-link" href="{{ "/projects/" | absLangURL }}">{{ $d.selectedProjects.cta }} ›</a>
+    </div>
+
+    <div class="selected-grid">
+      {{- range $d.selectedProjects.items }}
+      <article class="card project-tile" data-reveal>
+        <div class="project-cover project-cover--{{ .theme | default "blue" }}">
+          <span class="project-initials">{{ .initials }}</span>
+          {{- if .status }}
+          <span class="cover-badge">{{ .status }}</span>
+          {{- end }}
+        </div>
+        <div class="project-tile-body">
+          <h3 class="project-tile-title">{{ .title }}</h3>
+          <p class="project-tile-desc">{{ .summary }}</p>
+          <ul class="tag-list">
+            {{- range .tags }}
+            <li>{{ . }}</li>
+            {{- end }}
+          </ul>
+          <a class="btn-link project-tile-link" href="{{ .url | absLangURL }}">{{ .linkLabel }} ›</a>
+        </div>
+      </article>
+      {{- end }}
+    </div>
+  </div>
+</section>
+
+{{/* 5. Journey timeline (#f5f5f7 surface) */}}
+<section class="section surface-tinted">
+  <div class="container">
+    <h2 class="section-title section-title-spaced" data-reveal>{{ $d.journey.heading }}</h2>
+    <ol class="timeline">
+      {{- range $d.journey.steps }}
+      <li class="timeline-item" data-reveal>
+        <span class="timeline-dot" aria-hidden="true"></span>
+        <span class="timeline-period">{{ .period }}</span>
+        <h3 class="timeline-title">{{ .title }}</h3>
+        <p class="timeline-place">{{ .org }}</p>
+        {{- if .note }}
+        <p class="timeline-note">{{ .note }}</p>
+        {{- end }}
+      </li>
+      {{- end }}
+    </ol>
+  </div>
+</section>
+
+{{/* 6. Toolbox (white surface) */}}
+<section class="section surface-light">
+  <div class="container">
+    <h2 class="section-title section-title-spaced" data-reveal>{{ $d.toolbox.heading }}</h2>
+    <div class="toolbox-grid">
+      {{- range $d.toolbox.groups }}
+      <div class="card toolbox-card" data-reveal>
+        <h3 class="toolbox-group-title">{{ .name }}</h3>
+        <ul class="tag-list">
+          {{- range .items }}
+          <li>{{ . }}</li>
+          {{- end }}
+        </ul>
+      </div>
+      {{- end }}
+    </div>
+  </div>
+</section>
+
+{{/* 6b. Coursework (moved from the former About page) */}}
+<section class="section surface-tinted">
+  <div class="container">
+    <div data-reveal>
+      <p class="eyebrow">{{ $d.about.courseworkEyebrow }}</p>
+      <h2 class="section-title">{{ $d.about.courseworkTitle }}</h2>
+      <p class="section-lead coursework-intro">{{ $d.about.courseworkIntro }}</p>
+      <ul class="coursework-grid">
+        {{- range $d.about.coursework }}
+        <li class="coursework-tag">{{ . }}</li>
+        {{- end }}
+      </ul>
+    </div>
+  </div>
+</section>
+
+{{/* 7. Contact section (black surface) */}}
+<section class="section surface-dark section-contact">
+  <div class="container contact-inner" data-reveal>
+    <h2 class="contact-title">{{ $d.contact.heading }}</h2>
+    <p class="section-lead contact-subtitle">{{ $d.contact.subtitle }}</p>
+    <div class="hero-actions">
+      <a class="btn-primary" href="mailto:{{ site.Params.email }}">{{ site.Params.email }}</a>
+      <a class="btn-link" href="{{ site.Params.github }}" target="_blank" rel="noopener noreferrer">GitHub ›</a>
+    </div>
+  </div>
+</section>
+{{- end -}}

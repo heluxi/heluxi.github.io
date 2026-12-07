@@ -1,0 +1,351 @@
+meta:
+  homeTitleSuffix: "M.Sc. in AI, Universiti Malaya"
+
+nav:
+  ariaLabel: "Main navigation"
+  mobileAria: "Mobile navigation"
+  switchLangAria: "Switch to Chinese"
+  themeAria: "Toggle light or dark mode"
+  menuAria: "Toggle navigation menu"
+
+intro:
+  role: "M.Sc. student in Artificial Intelligence · Universiti Malaya"
+  cv: "Download CV"
+  email: "Email"
+
+hero:
+  eyebrow: "HE LUXI · M.Sc. in AI, Universiti Malaya"
+  title: "Teaching robot teams to search together — even when messages are late."
+  subtitle: "I study cooperative multi-robot search under limited and unreliable communication, built on particle swarm optimization."
+  primaryCta: "View research"
+  secondaryCta: "Download CV"
+
+researchHighlight:
+  heading: "Master's research"
+  status: "In progress"
+  thesisTitle: "Communication-Aware Potential-Guided PDML-PSO for Cooperative Multi-Robot Beacon Search under Limited Information Exchange"
+  summary: "When multiple robots search for a beacon, position and observation reports from teammates can arrive delayed or incomplete. This thesis investigates how robots can evaluate and select reliable guidance information under those constraints through a communication-aware, potential-guided extension of PDML-PSO."
+  cta: "Learn more"
+  canvasAlt: "Interactive simulation of twenty robots searching toward a glowing beacon with intermittent communication links"
+  legendRobot: "Robot agent"
+  legendBeacon: "Target beacon"
+  legendLink: "Intermittent link"
+
+bento:
+  heading: "At a glance"
+  cards:
+    - kicker: "Current degree"
+      title: "M.Sc. in AI"
+      detail: "Universiti Malaya, Mar 2026–present"
+      wide: true
+    - kicker: "Industry experience"
+      title: "1 year"
+      detail: "C++ software developer, Sichuan Energy Internet Research Institute, Tsinghua University (Jul 2024–Mar 2025)"
+      wide: false
+    - kicker: "Undergraduate"
+      title: "B.Eng."
+      detail: "Software Engineering, Chongqing Normal University (Sep 2020–Jun 2024)"
+      wide: false
+    - kicker: "Research direction"
+      title: "Focus"
+      detail: "Swarm robotics · PSO · cooperative search"
+      wide: true
+    - kicker: "Goal"
+      title: "Next"
+      detail: "Preparing PhD applications"
+      wide: false
+
+selectedProjects:
+  heading: "Selected projects"
+  cta: "See all projects"
+  items:
+    - title: "PDML-PSO Multi-Robot Beacon Search"
+      initials: "PSO"
+      theme: "blue"
+      status: "In progress"
+      summary: "Master's thesis exploring communication-aware, potential-guided guidance selection for cooperative multi-robot beacon search."
+      tags:
+        - "Swarm Robotics"
+        - "PSO"
+        - "Cooperative Search"
+      url: "/research/"
+      linkLabel: "View research"
+    - title: "Malaysian Sign Language Recognition on a Service Robot"
+      initials: "MSL"
+      theme: "indigo"
+      status: "Group project"
+      summary: "WQF7010 Robotics team project integrating MediaPipe HandLandmarker and a 3D CNN on a Jupiter Robot Juno2 with ROS Noetic."
+      tags:
+        - "ROS Noetic"
+        - "MediaPipe"
+        - "3D CNN"
+      url: "/projects/#robotics"
+      linkLabel: "View project"
+    - title: "Explainable AI for Stroke Prediction"
+      initials: "XAI"
+      theme: "teal"
+      summary: "WQF7009 individual assignment applying SHAP to interpret feature contributions in a stroke prediction model."
+      tags:
+        - "SHAP"
+        - "Explainable AI"
+        - "Python"
+      url: "/projects/#coursework"
+      linkLabel: "View project"
+
+journey:
+  heading: "Journey"
+  steps:
+    - period: "2020–2024"
+      title: "B.Eng. in Software Engineering"
+      org: "Chongqing Normal University"
+      note: "Sep 2020–Jun 2024"
+    - period: "2024–2025"
+      title: "C++ Software Developer"
+      org: "Sichuan Energy Internet Research Institute, Tsinghua University"
+      note: "Jul 2024–Mar 2025"
+    - period: "2026–"
+      title: "M.Sc. in Artificial Intelligence"
+      org: "Universiti Malaya"
+      note: "Mar 2026–present"
+    - period: "Current"
+      title: "Swarm Robotics Research"
+      org: "Cooperative multi-robot search under communication constraints"
+      note: "Supervised by Dr. Zati Hakim Azizul Hasan"
+
+toolbox:
+  heading: "Toolbox"
+  groups:
+    - name: "Languages"
+      items:
+        - "C++"
+        - "Python"
+    - name: "Robotics"
+      items:
+        - "ROS Noetic"
+        - "ROS2 (learning)"
+        - "Jupiter Robot Juno2"
+    - name: "ML & XAI"
+      items:
+        - "SHAP"
+        - "LRP"
+        - "HuggingFace"
+        - "spaCy"
+        - "NLTK"
+        - "MediaPipe"
+    - name: "Software"
+      items:
+        - "Qt"
+        - "Git"
+        - "Linux system & network programming"
+        - "POSIX threads"
+        - "SQLite"
+
+contact:
+  heading: "Let's talk research."
+  subtitle: "Open to PhD opportunities in swarm intelligence and multi-robot systems."
+
+about:
+  eyebrow: "About"
+  heading: "HE LUXI"
+  photoAlt: "Portrait of HE LUXI"
+  bio:
+    - "I am an M.Sc. student in Artificial Intelligence at Universiti Malaya, supervised by Dr. Zati Hakim Azizul Hasan. My research focuses on swarm robotics, specifically how multi-robot teams cooperate under limited and unreliable communication using particle swarm optimization (PSO)-based search."
+    - "Before moving into AI, I trained in software engineering and worked as a C++ developer on power-system software and algorithm optimization at the Sichuan Energy Internet Research Institute, Tsinghua University. I am preparing to apply for PhD positions."
+  interestsTitle: "Research Interests"
+  interests:
+    - "Swarm intelligence and distributed evolutionary optimisation"
+    - "Particle swarm optimisation with delayed or stale information"
+    - "Multi-robot coordination under communication constraints"
+  educationTitle: "Education"
+  education:
+    - degree: "M.Sc. in Artificial Intelligence"
+      school: "Universiti Malaya, Malaysia"
+      period: "Mar 2026–present"
+      detail: "Supervisor: Dr. Zati Hakim Azizul Hasan"
+    - degree: "B.Eng. in Software Engineering"
+      school: "Chongqing Normal University, China"
+      period: "Sep 2020–Jun 2024"
+  experienceTitle: "Experience"
+  experience:
+    - role: "Software Developer (C++)"
+      org: "Sichuan Energy Internet Research Institute, Tsinghua University"
+      period: "Jul 2024–Mar 2025"
+      detail: "Power-system software development and algorithm optimization."
+  courseworkEyebrow: "Graduate Curriculum"
+  courseworkTitle: "Coursework"
+  courseworkIntro: "Graduate courses in the M.Sc. in Artificial Intelligence programme at Universiti Malaya."
+  coursework:
+    - "Research Methodology"
+    - "Intelligent Computation"
+    - "Data Analytics in AI"
+    - "Data Privacy & AI Ethics"
+    - "Natural Language Processing"
+    - "Robotics and Automation"
+    - "Artificial Intelligence Techniques"
+    - "Computer Vision and Image Processing"
+    - "Advanced Machine Learning"
+    - "Explainable AI"
+    - "AI Research Project"
+
+researchPage:
+  eyebrow: "Master's Thesis"
+  meta:
+    - label: "Degree"
+      value: "M.Sc. in Artificial Intelligence, Universiti Malaya"
+    - label: "Supervisor"
+      value: "Dr. Zati Hakim Azizul Hasan"
+    - label: "Status"
+      value: "In progress"
+    - label: "Keywords"
+      value: "communication constraints, cooperative search, beacon localization, PDML-PSO extension"
+  backgroundHeading: "Problem Background"
+  background:
+    - "In cooperative multi-robot beacon search, individual robots share state and observation updates so the team can coordinate movement toward a target signal. Under limited and unreliable communication, however, teammates' reports can arrive delayed or incomplete."
+    - "This thesis investigates how robots can evaluate and select reliable guidance information under those constraints by extending PDML-PSO with communication-aware and potential-guided mechanisms."
+  visualHeading: "Swarm Search Concept"
+  visualCaption: "Illustrative simulation of multi-robot particles converging toward a beacon while pairwise communication links form and drop intermittently."
+
+projectsPage:
+  eyebrow: "Projects"
+  subtitle: "Research, robotics coursework, explainable AI, and software engineering projects."
+  roleLabel: "My role:"
+  groups:
+    - id: "robotics"
+      title: "Research & Robotics"
+      items:
+        - title: "PDML-PSO Multi-Robot Beacon Search"
+          context: "Master's Thesis · Universiti Malaya"
+          initials: "PSO"
+          theme: "blue"
+          status: "In progress"
+          description: "Master's thesis supervised by Dr. Zati Hakim Azizul Hasan studying cooperative multi-robot beacon search under limited information exchange. Investigates communication-aware, potential-guided extensions of PDML-PSO for selecting reliable guidance when teammate reports are delayed or incomplete."
+          tags:
+            - "Swarm Robotics"
+            - "PSO"
+            - "Beacon Localization"
+            - "Communication Constraints"
+          url: "/research/"
+          linkLabel: "Research overview"
+          external: false
+        - title: "Malaysian Sign Language Recognition on a Service Robot"
+          context: "WQF7010 Robotics · Group Project"
+          initials: "MSL"
+          theme: "indigo"
+          status: "Group project"
+          description: "Team coursework project implementing Malaysian Sign Language recognition on a Jupiter Robot Juno2 service robot platform. Combines ROS Noetic with MediaPipe HandLandmarker for hand keypoint extraction and a 3D CNN model for gesture classification."
+          tags:
+            - "Jupiter Robot Juno2"
+            - "ROS Noetic"
+            - "MediaPipe HandLandmarker"
+            - "3D CNN"
+        - title: "ROS2 / Swarm-SLAM"
+          context: "Self-Study"
+          initials: "SLAM"
+          theme: "slate"
+          status: "In progress"
+          description: "Self-study: learning the ROS2 toolchain as groundwork for a multi-robot Swarm-SLAM project."
+          tags:
+            - "ROS2"
+            - "Swarm-SLAM"
+            - "Robot Perception"
+    - id: "coursework"
+      title: "Coursework & Engineering"
+      items:
+        - title: "Explainable AI for Stroke Prediction"
+          context: "WQF7009 · Individual Assignment"
+          initials: "SHAP"
+          theme: "teal"
+          description: "Individual assignment using SHAP to explain the predictions of a stroke prediction model."
+          tags:
+            - "SHAP"
+            - "Explainable AI"
+            - "Tabular ML"
+        - title: "Explaining Brain-Tumour MRI Classification"
+          context: "WQF7009 · Individual Assignment"
+          initials: "LRP"
+          theme: "violet"
+          description: "Individual assignment applying Layer-wise Relevance Propagation (LRP) together with a second XAI method to interpret brain-tumour MRI classification, with tailored explanations written for both a patient and a clinician."
+          tags:
+            - "LRP"
+            - "Explainable AI"
+            - "Medical Imaging"
+        - title: "Moving-Target Number Guessing"
+          context: "WQF7003 Intelligent Computation · Assignment"
+          initials: "IC"
+          theme: "cobalt"
+          description: "Competitive programming assignment focusing on search under a moving target; the search strategy and parameters were tuned through iterative empirical testing."
+          tags:
+            - "Intelligent Computation"
+            - "Algorithm Design"
+            - "Empirical Tuning"
+        - title: "Mental Health Checker"
+          context: "WQD7007 NLP · Group 16"
+          initials: "NLP"
+          theme: "emerald"
+          status: "Group project"
+          description: "Group coursework project (Group 16) exploring NLP-based text classification for mental health text screening."
+          role: "Documentation Leader; coordinated the proposal report and final presentation."
+          tags:
+            - "NLP"
+            - "Text Classification"
+        - title: "Qt/C++ Chat Application"
+          context: "Undergraduate Final-Year Project · Chongqing Normal University"
+          initials: "QT"
+          theme: "steel"
+          description: "WeChat-style desktop chat application in Qt/C++, with separate client and server. B.Eng. final-year project."
+          tags:
+            - "C++"
+            - "Qt"
+            - "Desktop Application"
+          url: "https://github.com/heluxi/Chat"
+          linkLabel: "GitHub repository"
+          external: true
+        - title: "Lightweight C++ Web Server"
+          context: "Personal Project · Linux"
+          initials: "WEB"
+          theme: "slate"
+          description: "Lightweight HTTP web server in C++ for Linux, with a thread pool and HTTP connection handling."
+          tags:
+            - "C++"
+            - "Linux"
+            - "Network Programming"
+            - "Thread Pool"
+          url: "https://github.com/heluxi/Webserver"
+          linkLabel: "GitHub repository"
+          external: true
+        - title: "Thread Pool in C"
+          context: "Personal Project · Systems Programming"
+          initials: "TP"
+          theme: "indigo"
+          description: "Thread pool implemented from scratch in C using POSIX threads."
+          tags:
+            - "C"
+            - "POSIX Threads"
+            - "Concurrency"
+          url: "https://github.com/heluxi/threadpool"
+          linkLabel: "GitHub repository"
+          external: true
+        - title: "Employee Management System"
+          context: "Personal Project · Desktop Application"
+          initials: "EMS"
+          theme: "teal"
+          description: "Employee information management system built with Qt and SQLite."
+          tags:
+            - "C++"
+            - "Qt"
+            - "SQLite"
+          url: "https://github.com/heluxi/Employee-Management"
+          linkLabel: "GitHub repository"
+          external: true
+
+cvPage:
+  eyebrow: "Curriculum Vitae"
+  subtitle: "Preview or download my latest curriculum vitae in PDF format."
+  downloadLabel: "Download CV (PDF)"
+  openLabel: "Open PDF in New Tab"
+  fallbackText: "Inline PDF preview is not supported in this browser. Use the button below to download the PDF."
+
+notesPage:
+  eyebrow: "Notes"
+  readMore: "Read note"
+  backLabel: "All notes"

@@ -1,0 +1,94 @@
+baseURL = "https://heluxi.github.io/"
+title = "HE LUXI"
+
+defaultContentLanguage = "en"
+defaultContentLanguageInSubdir = false
+enableRobotsTXT = true
+buildDrafts = false
+
+[pagination]
+  pagerSize = 10
+
+[minify]
+  disableXML = true
+  minifyOutput = true
+
+[markup]
+  [markup.goldmark]
+    [markup.goldmark.renderer]
+      unsafe = true
+
+[params]
+  author = "HE LUXI"
+  email = "heluxi0131@gmail.com"
+  github = "https://github.com/heluxi"
+  cvFile = "HE_LUXI_CV.pdf"
+  avatar = "avatar.jpg"
+  description = "Academic homepage of HE LUXI, M.Sc. student in Artificial Intelligence at Universiti Malaya."
+
+[languages]
+  [languages.en]
+    locale = "en-us"
+    label = "EN"
+    weight = 1
+    title = "HE LUXI"
+    [languages.en.params]
+      description = "Academic homepage of HE LUXI, M.Sc. student in Artificial Intelligence at Universiti Malaya."
+    [[languages.en.menu.main]]
+      identifier = "home"
+      name = "Home"
+      url = "/"
+      weight = 10
+    [[languages.en.menu.main]]
+      identifier = "research"
+      name = "Research"
+      url = "/research/"
+      weight = 30
+    [[languages.en.menu.main]]
+      identifier = "projects"
+      name = "Projects"
+      url = "/projects/"
+      weight = 40
+    [[languages.en.menu.main]]
+      identifier = "cv"
+      name = "CV"
+      url = "/cv/"
+      weight = 50
+    [[languages.en.menu.main]]
+      identifier = "notes"
+      name = "Notes"
+      url = "/notes/"
+      weight = 60
+
+  [languages.zh]
+    locale = "zh-cn"
+    label = "中文"
+    weight = 2
+    title = "HE LUXI"
+    [languages.zh.params]
+      description = "HE LUXI（何露希）的学术个人主页——马来亚大学人工智能硕士研究生。"
+    [[languages.zh.menu.main]]
+      identifier = "home"
+      name = "首页"
+      url = "/"
+      weight = 10
+    [[languages.zh.menu.main]]
+      identifier = "research"
+      name = "研究"
+      url = "/research/"
+      weight = 30
+    [[languages.zh.menu.main]]
+      identifier = "projects"
+      name = "项目"
+      url = "/projects/"
+      weight = 40
+    [[languages.zh.menu.main]]
+      identifier = "cv"
+      name = "简历"
+      url = "/cv/"
+      weight = 50
+    [[languages.zh.menu.main]]
+      identifier = "notes"
+      name = "笔记"
+      url = "/notes/"
+      weight = 60

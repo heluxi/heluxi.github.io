@@ -1,0 +1,76 @@
+﻿{{- define "main" -}}
+{{- $d := index hugo.Data .Lang -}}
+
+<section class="section surface-light page-top-section">
+  <div class="container">
+    <div class="about-split">
+      <div class="about-photo-col" data-reveal>
+        <img class="about-photo" src="{{ site.Params.avatar | relURL }}" alt="{{ $d.about.photoAlt }}">
+      </div>
+
+      <div class="about-text-col" data-reveal>
+        <p class="eyebrow">{{ $d.about.eyebrow }}</p>
+        <h1 class="page-title">{{ $d.about.heading }}</h1>
+
+        <div class="about-bio">
+          {{- range $d.about.bio }}
+          <p>{{ . }}</p>
+          {{- end }}
+        </div>
+
+        <div class="about-block">
+          <h2>{{ $d.about.interestsTitle }}</h2>
+          <ul class="clean-list">
+            {{- range $d.about.interests }}
+            <li>{{ . }}</li>
+            {{- end }}
+          </ul>
+        </div>
+
+        <div class="about-block">
+          <h2>{{ $d.about.educationTitle }}</h2>
+          <ul class="clean-list">
+            {{- range $d.about.education }}
+            <li>
+              <strong>{{ .degree }}</strong> · {{ .school }} · <span class="muted">{{ .period }}</span>
+              {{- if .detail }}
+              <br><span class="muted">{{ .detail }}</span>
+              {{- end }}
+            </li>
+            {{- end }}
+          </ul>
+        </div>
+
+        <div class="about-block">
+          <h2>{{ $d.about.experienceTitle }}</h2>
+          <ul class="clean-list">
+            {{- range $d.about.experience }}
+            <li>
+              <strong>{{ .role }}</strong> · {{ .org }} · <span class="muted">{{ .period }}</span>
+              {{- if .detail }}
+              <br><span class="muted">{{ .detail }}</span>
+              {{- end }}
+            </li>
+            {{- end }}
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section surface-tinted">
+  <div class="container">
+    <div data-reveal>
+      <p class="eyebrow">{{ $d.about.courseworkEyebrow }}</p>
+      <h2 class="section-title">{{ $d.about.courseworkTitle }}</h2>
+      <p class="section-lead coursework-intro">{{ $d.about.courseworkIntro }}</p>
+      <ul class="coursework-grid">
+        {{- range $d.about.coursework }}
+        <li class="coursework-tag">{{ . }}</li>
+        {{- end }}
+      </ul>
+    </div>
+  </div>
+</section>
+{{- end -}}

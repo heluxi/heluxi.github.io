@@ -1,0 +1,48 @@
+﻿{{- define "main" -}}
+{{- $d := index hugo.Data .Lang -}}
+
+<section class="section surface-light page-top-section">
+  <div class="container">
+    <div class="heading-inline" data-reveal>
+      <p class="eyebrow eyebrow-inline">{{ $d.researchPage.eyebrow }}</p>
+      <span class="pill-badge">{{ $d.researchHighlight.status }}</span>
+    </div>
+    <h1 class="hero-title research-slogan" data-reveal>{{ $d.hero.title }}</h1>
+    <p class="hero-subtitle research-slogan-sub" data-reveal>{{ $d.hero.subtitle }}</p>
+    <h2 class="research-thesis-title" data-reveal>{{ $d.researchHighlight.thesisTitle }}</h2>
+
+    <div class="research-meta-grid" data-reveal>
+      {{- range $d.researchPage.meta }}
+      <div class="card research-meta-card">
+        <span class="bento-kicker">{{ .label }}</span>
+        <p class="research-meta-value">{{ .value }}</p>
+      </div>
+      {{- end }}
+    </div>
+
+    <div class="research-prose" data-reveal>
+      <h3>{{ $d.researchPage.backgroundHeading }}</h3>
+      {{- range $d.researchPage.background }}
+      <p>{{ . }}</p>
+      {{- end }}
+    </div>
+  </div>
+</section>
+
+<section class="section surface-dark">
+  <div class="container">
+    <div data-reveal>
+      <h2 class="section-title">{{ $d.researchPage.visualHeading }}</h2>
+      <p class="section-lead">{{ $d.researchPage.visualCaption }}</p>
+    </div>
+    <div class="swarm-stage" data-reveal>
+      <canvas id="swarm-canvas" class="swarm-canvas" role="img" aria-label="{{ $d.researchHighlight.canvasAlt }}"></canvas>
+      <div class="swarm-legend">
+        <span class="legend-item"><span class="legend-dot legend-robot"></span>{{ $d.researchHighlight.legendRobot }}</span>
+        <span class="legend-item"><span class="legend-dot legend-beacon"></span>{{ $d.researchHighlight.legendBeacon }}</span>
+        <span class="legend-item"><span class="legend-line"></span>{{ $d.researchHighlight.legendLink }}</span>
+      </div>
+    </div>
+  </div>
+</section>
+{{- end -}}
