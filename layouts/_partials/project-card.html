@@ -1,0 +1,29 @@
+{{- /* Context: a project item map from data/site.yaml */ -}}
+<article class="card ac-card" {{ with .id }}id="{{ . }}"{{ end }} data-reveal>
+  {{- if .image }}
+  <figure class="ac-card-media">
+    <img src="{{ .image | relURL }}" alt="{{ .imageAlt }}" loading="lazy" width="640" height="360">
+  </figure>
+  {{- end }}
+  <div class="ac-card-body">
+    {{- with .status }}<p class="ac-status">{{ . }}</p>{{ end }}
+    <h3 class="ac-card-title">{{ .title }}</h3>
+    {{- with .context }}<p class="ac-context">{{ . }}</p>{{ end }}
+    <p class="ac-desc">{{ .summary | default .description }}</p>
+    {{- with .contribution }}<p class="ac-contribution"><strong>My contribution.</strong> {{ . }}</p>{{ end }}
+    {{- with .tags }}
+    <ul class="tag-list">{{ range . }}<li>{{ . }}</li>{{ end }}</ul>
+    {{- end }}
+    {{- with .links }}
+    <p class="ac-links">
+      {{- range . }}
+      {{- if hasPrefix .url "http" }}
+      <a class="ac-badge" href="{{ .url }}" target="_blank" rel="noopener noreferrer">{{ .label }} ↗</a>
+      {{- else }}
+      <a class="ac-badge" href="{{ .url | relURL }}">{{ .label }} ›</a>
+      {{- end }}
+      {{- end }}
+    </p>
+    {{- end }}
+  </div>
+</article>

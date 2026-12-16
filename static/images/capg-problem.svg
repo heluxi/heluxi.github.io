@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" font-family="-apple-system,'Helvetica Neue',Arial,sans-serif">
+  <rect width="640" height="360" fill="#f7f9fc"/>
+  <defs>
+    <marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0L10,5L0,10z" fill="#8a8f98"/></marker>
+    <marker id="arb" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0L10,5L0,10z" fill="#0b63c5"/></marker>
+  </defs>
+  <!-- beacon -->
+  <circle cx="545" cy="120" r="62" fill="none" stroke="#e8710a" stroke-opacity="0.18" stroke-width="2"/>
+  <circle cx="545" cy="120" r="40" fill="none" stroke="#e8710a" stroke-opacity="0.35" stroke-width="2"/>
+  <circle cx="545" cy="120" r="12" fill="#e8710a"/>
+  <text x="545" y="205" text-anchor="middle" font-size="15" fill="#b4560a">beacon</text>
+  <!-- teammates: reported (old) position dashed, current solid -->
+  <g font-size="13" fill="#5b616b">
+    <circle cx="120" cy="80" r="13" fill="none" stroke="#8a8f98" stroke-width="2" stroke-dasharray="4 3"/>
+    <circle cx="165" cy="62" r="13" fill="#c9ced6"/>
+    <text x="60" y="108">report age 12</text>
+    <circle cx="105" cy="262" r="13" fill="none" stroke="#8a8f98" stroke-width="2" stroke-dasharray="4 3"/>
+    <circle cx="150" cy="300" r="13" fill="#c9ced6"/>
+    <text x="60" y="236">age 30</text>
+    <circle cx="390" cy="300" r="13" fill="none" stroke="#8a8f98" stroke-width="2" stroke-dasharray="4 3"/>
+    <circle cx="430" cy="258" r="13" fill="#c9ced6"/>
+    <text x="372" y="334">age 5</text>
+  </g>
+  <!-- reports flowing to receiver -->
+  <path d="M132 88 L238 160" stroke="#8a8f98" stroke-width="2" stroke-dasharray="6 4" marker-end="url(#ar)" fill="none"/>
+  <path d="M118 252 L236 196" stroke="#8a8f98" stroke-width="2" stroke-dasharray="6 4" marker-end="url(#ar)" fill="none"/>
+  <path d="M378 292 L290 200" stroke="#8a8f98" stroke-width="2" stroke-dasharray="6 4" marker-end="url(#ar)" fill="none"/>
+  <!-- receiver -->
+  <circle cx="262" cy="178" r="20" fill="#0b63c5"/>
+  <text x="262" y="183" text-anchor="middle" font-size="13" font-weight="600" fill="#fff">R</text>
+  <rect x="196" y="118" width="132" height="26" rx="13" fill="#e7f0fb" stroke="#0b63c5"/>
+  <text x="262" y="136" text-anchor="middle" font-size="13" fill="#0b4a94">correct by age &amp; role</text>
+  <path d="M286 170 L478 128" stroke="#0b63c5" stroke-width="3" marker-end="url(#arb)" fill="none"/>
+  <!-- legend -->
+  <g font-size="12" fill="#5b616b">
+    <circle cx="476" cy="268" r="7" fill="none" stroke="#8a8f98" stroke-width="2" stroke-dasharray="3 2"/><text x="490" y="272">position in last report</text>
+    <circle cx="476" cy="292" r="7" fill="#c9ced6"/><text x="490" y="296">teammate now</text>
+    <circle cx="476" cy="316" r="7" fill="#0b63c5"/><text x="490" y="320">receiving robot</text>
+  </g>
+</svg>

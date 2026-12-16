@@ -1,25 +1,8 @@
-﻿{{- define "main" -}}
-{{- $d := index hugo.Data .Lang -}}
-
+{{- define "main" -}}
 <section class="section surface-light page-top-section">
-  <div class="container">
-    <div data-reveal>
-      <h1 class="page-title">{{ .Title }}</h1>
-      {{- with .Description }}
-      <p class="section-lead">{{ . }}</p>
-      {{- end }}
-    </div>
-
-    <div class="notes-list">
-      {{- range .Pages }}
-      <article class="card note-card" data-reveal>
-        <time class="note-date" datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2006-01-02" }}</time>
-        <h2 class="note-title"><a href="{{ .Permalink }}">{{ .Title }}</a></h2>
-        <p class="note-summary">{{ .Summary | plainify }}</p>
-        <a class="btn-link" href="{{ .Permalink }}">{{ $d.notesPage.readMore }} ›</a>
-      </article>
-      {{- end }}
-    </div>
+  <div class="container prose-container">
+    <h1 class="page-title">{{ .Title }}</h1>
+    <article class="prose-body">{{ .Content }}</article>
   </div>
 </section>
 {{- end -}}

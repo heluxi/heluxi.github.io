@@ -1,5 +1,5 @@
 ---
-title: "Curriculum Vitae"
+title: "Academic CV"
 layout: "cv"
-description: "Curriculum Vitae of HE LUXI."
+description: "Academic CV of He Luxi (PDF)."
 ---

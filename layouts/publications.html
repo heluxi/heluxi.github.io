@@ -1,0 +1,14 @@
+{{- define "main" -}}
+{{- $d := hugo.Data.site -}}
+<section class="section surface-light page-top-section">
+  <div class="container">
+    <h1 class="page-title">{{ .Title }}</h1>
+    <h2 class="ac-h2">Manuscripts in preparation</h2>
+    <ol class="ac-pubs">
+      {{- range $d.publications }}
+      <li>{{ .authors | safeHTML }} {{ .title }} <em>{{ .status }}</em> <a href="{{ "/research/capg/" | relURL }}">Project page ›</a></li>
+      {{- end }}
+    </ol>
+  </div>
+</section>
+{{- end -}}

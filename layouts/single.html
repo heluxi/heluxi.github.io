@@ -1,18 +1,8 @@
-﻿{{- define "main" -}}
-{{- $d := index hugo.Data .Lang -}}
-
+{{- define "main" -}}
 <section class="section surface-light page-top-section">
   <div class="container prose-container">
-    <div data-reveal>
-      <a class="btn-link back-link" href="{{ "/notes/" | absLangURL }}">‹ {{ $d.notesPage.backLabel }}</a>
-      <h1 class="page-title">{{ .Title }}</h1>
-      {{- if not .Date.IsZero }}
-      <p class="note-meta">{{ .Date.Format "2006-01-02" }} · {{ site.Params.author }}</p>
-      {{- end }}
-    </div>
-    <article class="prose-body" data-reveal>
-      {{ .Content }}
-    </article>
+    <h1 class="page-title">{{ .Title }}</h1>
+    <article class="prose-body">{{ .Content }}</article>
   </div>
 </section>
 {{- end -}}

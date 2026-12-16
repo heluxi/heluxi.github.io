@@ -1,7 +1,6 @@
-﻿{{- $d := index hugo.Data .Lang -}}
 <footer class="site-footer">
   <div class="container footer-inner">
-    <span class="footer-copy">© 2026 HE LUXI</span>
+    <span class="footer-copy">© 2026 He Luxi · Last updated {{ site.Params.lastUpdated }}</span>
     <span class="footer-links">
       <a href="mailto:{{ site.Params.email }}">{{ site.Params.email }}</a>
       <span aria-hidden="true">·</span>
@@ -9,6 +8,5 @@
     </span>
   </div>
 </footer>
-
 {{- $js := resources.Get "js/main.js" | resources.Minify | fingerprint }}
 <script src="{{ $js.RelPermalink }}" integrity="{{ $js.Data.Integrity }}" crossorigin="anonymous" defer></script>

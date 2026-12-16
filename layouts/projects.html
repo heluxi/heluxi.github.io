@@ -1,50 +1,13 @@
-﻿{{- define "main" -}}
-{{- $d := index hugo.Data .Lang -}}
-
+{{- define "main" -}}
+{{- $d := hugo.Data.site -}}
 <section class="section surface-light page-top-section">
   <div class="container-wide">
-    <div class="projects-header" data-reveal>
-      <h1 class="page-title">{{ .Title }}</h1>
-      <p class="section-lead">{{ $d.projectsPage.subtitle }}</p>
-    </div>
-
-    {{- range $idx, $group := $d.projectsPage.groups }}
-    <div id="{{ $group.id }}" class="project-group{{ if gt $idx 0 }} project-group-spaced{{ end }}">
-      <h2 class="group-heading" data-reveal>{{ $group.title }}</h2>
-      <div class="projects-grid">
-        {{- range $group.items }}
-        <article class="card project-card-lg" data-reveal>
-          <div class="project-cover project-cover--{{ .theme | default "blue" }}">
-            <span class="project-initials">{{ .initials }}</span>
-            {{- if .status }}
-            <span class="cover-badge">{{ .status }}</span>
-            {{- end }}
-          </div>
-          <div class="project-card-lg-body">
-            <p class="project-context">{{ .context }}</p>
-            <h3 class="project-card-lg-title">{{ .title }}</h3>
-            <p class="project-card-lg-desc">{{ .description }}</p>
-            {{- if .role }}
-            <p class="project-role"><strong>{{ $d.projectsPage.roleLabel }}</strong> {{ .role }}</p>
-            {{- end }}
-            <ul class="tag-list">
-              {{- range .tags }}
-              <li>{{ . }}</li>
-              {{- end }}
-            </ul>
-            {{- if .url }}
-            <div class="project-card-actions">
-              {{- if .external }}
-              <a class="btn-link" href="{{ .url }}" target="_blank" rel="noopener noreferrer">{{ .linkLabel }} ›</a>
-              {{- else }}
-              <a class="btn-link" href="{{ .url | absLangURL }}">{{ .linkLabel }} ›</a>
-              {{- end }}
-            </div>
-            {{- end }}
-          </div>
-        </article>
-        {{- end }}
-      </div>
+    <h1 class="page-title">{{ .Title }}</h1>
+    <p class="section-lead">{{ .Description }}</p>
+    {{- range $d.projects }}
+    <h2 class="ac-h2 ac-group">{{ .group }}</h2>
+    <div class="ac-grid ac-grid-2">
+      {{- range .items }}{{ partial "project-card.html" . }}{{ end }}
     </div>
     {{- end }}
   </div>

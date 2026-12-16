@@ -1,0 +1,15 @@
+{{- define "main" -}}
+{{- $d := hugo.Data.site -}}
+<section class="section surface-light page-top-section">
+  <div class="container">
+    <h1 class="page-title">{{ .Title }}</h1>
+    <p class="section-lead">{{ $d.contact.lead }}</p>
+    <dl class="ac-contact">
+      <dt>Email</dt><dd><a href="mailto:{{ site.Params.email }}">{{ site.Params.email }}</a></dd>
+      <dt>GitHub</dt><dd><a href="{{ site.Params.github }}" target="_blank" rel="noopener noreferrer">github.com/heluxi</a></dd>
+      <dt>Affiliation</dt><dd>Faculty of Computer Science and Information Technology, Universiti Malaya</dd>
+      <dt>Location</dt><dd>{{ $d.identity.location }}</dd>
+    </dl>
+  </div>
+</section>
+{{- end -}}

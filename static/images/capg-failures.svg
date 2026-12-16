@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 300" font-family="-apple-system,'Helvetica Neue',Arial,sans-serif">
+  <rect width="960" height="300" fill="#f7f9fc"/>
+  <defs>
+    <marker id="b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="#0b63c5"/></marker>
+    <marker id="r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="#c62828"/></marker>
+    <marker id="k" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="#5b616b"/></marker>
+  </defs>
+  <g font-size="16" font-weight="600" fill="#1d1d1f">
+    <text x="30" y="36">1  Initial blackout</text>
+    <text x="350" y="36">2  Mixed-time ranking</text>
+    <text x="670" y="36">3  Stale guide position</text>
+  </g>
+  <line x1="320" y1="20" x2="320" y2="280" stroke="#dfe3e8" stroke-width="2"/>
+  <line x1="640" y1="20" x2="640" y2="280" stroke="#dfe3e8" stroke-width="2"/>
+  <!-- panel 1 -->
+  <circle cx="160" cy="140" r="22" fill="#0b63c5"/>
+  <circle cx="160" cy="140" r="70" fill="none" stroke="#9aa1ab" stroke-dasharray="5 5"/>
+  <g font-size="14" fill="#5b616b" text-anchor="middle">
+    <text x="160" y="240">No teammate report has arrived yet.</text>
+    <text x="160" y="262">The robot ranks itself Elite and stays still.</text>
+  </g>
+  <text x="160" y="145" text-anchor="middle" font-size="13" fill="#fff">self</text>
+  <!-- panel 2 -->
+  <line x1="380" y1="200" x2="610" y2="200" stroke="#9aa1ab" stroke-width="2"/>
+  <rect x="400" y="110" width="44" height="90" fill="#0b63c5"/><text x="422" y="222" text-anchor="middle" font-size="13" fill="#1d1d1f">self, t</text>
+  <rect x="470" y="130" width="44" height="70" fill="#c9ced6"/><text x="492" y="222" text-anchor="middle" font-size="13" fill="#1d1d1f">A, t−12</text>
+  <rect x="540" y="146" width="44" height="54" fill="#c9ced6"/><text x="562" y="222" text-anchor="middle" font-size="13" fill="#1d1d1f">B, t−30</text>
+  <text x="380" y="86" font-size="13" fill="#5b616b">readings compared across different times</text>
+  <g font-size="14" fill="#5b616b" text-anchor="middle">
+    <text x="480" y="252">An improving robot ranks itself</text>
+    <text x="480" y="272">too high (bias of fixed sign).</text>
+  </g>
+  <!-- panel 3 -->
+  <circle cx="740" cy="110" r="16" fill="none" stroke="#9aa1ab" stroke-width="2" stroke-dasharray="4 3"/>
+  <text x="740" y="80" text-anchor="middle" font-size="13" fill="#5b616b">guide, reported</text>
+  <circle cx="870" cy="140" r="16" fill="#6a4fb3"/>
+  <text x="870" y="110" text-anchor="middle" font-size="13" fill="#3f2d80">guide, now</text>
+  <path d="M754 114 L852 136" stroke="#5b616b" stroke-width="2" stroke-dasharray="5 4" marker-end="url(#k)"/>
+  <circle cx="720" cy="210" r="14" fill="#c9ced6"/>
+  <text x="690" y="240" font-size="13" fill="#5b616b">follower</text>
+  <path d="M725 196 L737 130" stroke="#c62828" stroke-width="2.5" marker-end="url(#r)"/>
+  <g font-size="14" fill="#5b616b" text-anchor="middle">
+    <text x="800" y="262">The follower heads for where the guide was.</text>
+  </g>
+</svg>

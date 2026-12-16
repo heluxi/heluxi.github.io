@@ -1,5 +1,5 @@
 ---
 title: "Projects"
 layout: "projects"
-description: "Research, robotics, explainable AI, NLP, and C++ software engineering projects by HE LUXI."
+description: "Research, technical and industry projects. Each card states my own contribution."
 ---

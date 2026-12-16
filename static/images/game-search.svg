@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" font-family="-apple-system,'Helvetica Neue',Arial,sans-serif">
+  <rect width="640" height="360" fill="#f7f9fc"/>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="#6a4fb3"/></marker></defs>
+  <text x="190" y="34" text-anchor="middle" font-size="15" font-weight="600" fill="#1d1d1f">Minimax with α–β pruning</text>
+  <g stroke="#9aa1ab" stroke-width="2">
+    <line x1="190" y1="70" x2="90" y2="150"/><line x1="190" y1="70" x2="190" y2="150"/><line x1="190" y1="70" x2="290" y2="150"/>
+    <line x1="90" y1="150" x2="55" y2="240"/><line x1="90" y1="150" x2="125" y2="240"/>
+    <line x1="190" y1="150" x2="160" y2="240"/><line x1="190" y1="150" x2="220" y2="240" stroke-dasharray="5 4"/>
+    <line x1="290" y1="150" x2="260" y2="240" stroke-dasharray="5 4"/><line x1="290" y1="150" x2="320" y2="240" stroke-dasharray="5 4"/>
+  </g>
+  <rect x="176" y="56" width="28" height="28" fill="#0b63c5"/><text x="190" y="75" text-anchor="middle" font-size="13" fill="#fff">3</text>
+  <g font-size="13" text-anchor="middle">
+    <circle cx="90" cy="150" r="15" fill="#0b63c5"/><text x="90" y="155" fill="#fff">3</text>
+    <circle cx="190" cy="150" r="15" fill="#0b63c5"/><text x="190" y="155" fill="#fff">≤2</text>
+    <circle cx="290" cy="150" r="15" fill="#c9ced6"/><text x="290" y="155" fill="#5b616b">·</text>
+    <rect x="42" y="228" width="26" height="26" fill="#e7f0fb" stroke="#0b63c5"/><text x="55" y="246" fill="#0b4a94">3</text>
+    <rect x="112" y="228" width="26" height="26" fill="#e7f0fb" stroke="#0b63c5"/><text x="125" y="246" fill="#0b4a94">5</text>
+    <rect x="147" y="228" width="26" height="26" fill="#e7f0fb" stroke="#0b63c5"/><text x="160" y="246" fill="#0b4a94">2</text>
+    <rect x="207" y="228" width="26" height="26" fill="#f1f2f4" stroke="#c9ced6"/>
+    <rect x="247" y="228" width="26" height="26" fill="#f1f2f4" stroke="#c9ced6"/>
+    <rect x="307" y="228" width="26" height="26" fill="#f1f2f4" stroke="#c9ced6"/>
+  </g>
+  <text x="190" y="300" text-anchor="middle" font-size="13" fill="#b4560a">dashed: pruned, never searched</text>
+  <line x1="380" y1="50" x2="380" y2="320" stroke="#dfe3e8" stroke-width="2"/>
+  <text x="510" y="34" text-anchor="middle" font-size="15" font-weight="600" fill="#1d1d1f">Monte Carlo tree search</text>
+  <g font-size="14" text-anchor="middle" fill="#3f2d80">
+    <rect x="430" y="64" width="160" height="36" rx="18" fill="#f1edfa" stroke="#6a4fb3"/><text x="510" y="87">select</text>
+    <rect x="430" y="130" width="160" height="36" rx="18" fill="#f1edfa" stroke="#6a4fb3"/><text x="510" y="153">expand</text>
+    <rect x="430" y="196" width="160" height="36" rx="18" fill="#f1edfa" stroke="#6a4fb3"/><text x="510" y="219">simulate</text>
+    <rect x="430" y="262" width="160" height="36" rx="18" fill="#f1edfa" stroke="#6a4fb3"/><text x="510" y="285">back-propagate</text>
+  </g>
+  <g stroke="#6a4fb3" stroke-width="2" fill="none">
+    <path d="M510 100 V126" marker-end="url(#a)"/><path d="M510 166 V192" marker-end="url(#a)"/><path d="M510 232 V258" marker-end="url(#a)"/>
+    <path d="M590 280 C630 280 630 82 594 82" marker-end="url(#a)"/>
+  </g>
+  <text x="510" y="336" text-anchor="middle" font-size="13" fill="#5b616b">used for Mahjong (imperfect information)</text>
+</svg>

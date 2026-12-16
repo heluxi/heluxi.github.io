@@ -1,0 +1,10 @@
+{{- define "main" -}}
+<section class="section surface-light page-top-section">
+  <div class="container prose-container">
+    <p class="ac-status">{{ .Params.status }}</p>
+    <h1 class="page-title">{{ .Title }}</h1>
+    <article class="prose-body ac-prose">{{ .Content }}</article>
+    <p><a class="btn-link" href="{{ "/research/" | relURL }}">‹ Back to Research</a></p>
+  </div>
+</section>
+{{- end -}}
