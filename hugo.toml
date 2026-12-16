@@ -19,7 +19,7 @@ disableKinds = ["taxonomy", "term", "rss"]
   siteName = "Personal Academic & Research Portfolio — He Luxi"
   email = "heluxi0131@gmail.com"
   github = "https://github.com/heluxi"
-  cvFile = "He_Luxi_CV.pdf"
+  # cvFile = "He_Luxi_CV.pdf"  # set once the final CV PDF is in static/
   avatar = "avatar.jpg"
   lastUpdated = "December 2026"
   description = "Personal academic and research portfolio of He Luxi, Master of Artificial Intelligence student at Universiti Malaya, working on multi-robot decision-making under imperfect communication."
@@ -41,6 +41,10 @@ disableKinds = ["taxonomy", "term", "rss"]
     name = "Publications"
     url = "/publications/"
     weight = 40
+  [[menus.main]]
+    name = "CV"
+    url = "/cv/"
+    weight = 50
   [[menus.main]]
     name = "Contact"
     url = "/contact/"

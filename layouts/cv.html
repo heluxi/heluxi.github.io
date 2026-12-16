@@ -1,24 +1,27 @@
-﻿{{- define "main" -}}
-{{- $pdfURL := site.Params.cvFile | relURL -}}
-
+{{- define "main" -}}
 <section class="section surface-light page-top-section">
   <div class="container">
     <div data-reveal>
       <h1 class="page-title">{{ .Title }}</h1>
+      {{- with site.Params.cvFile }}
+      {{- $pdfURL := . | relURL }}
       <p class="section-lead">A two-page academic CV. Last updated {{ site.Params.lastUpdated }}.</p>
       <div class="hero-actions cv-actions">
         <a class="btn-primary" href="{{ $pdfURL }}" download="He_Luxi_CV.pdf">Download PDF</a>
         <a class="btn-link" href="{{ $pdfURL }}" target="_blank" rel="noopener noreferrer">Open in new tab ›</a>
       </div>
     </div>
-
     <div class="cv-frame-wrap" data-reveal>
       <object class="cv-frame" data="{{ $pdfURL }}#view=FitH" type="application/pdf" aria-label="Curriculum Vitae PDF">
-        <div class="cv-fallback">
-          <p>Your browser cannot display the PDF here.</p>
-          <a class="btn-primary" href="{{ $pdfURL }}" download="He_Luxi_CV.pdf">Download PDF</a>
-        </div>
+        <div class="cv-fallback"><a class="btn-primary" href="{{ $pdfURL }}" download="He_Luxi_CV.pdf">Download PDF</a></div>
       </object>
+      {{- else }}
+      <p class="section-lead">The PDF version of my CV is being updated and will be posted here soon.</p>
+      <p>In the meantime, my current CV is available on request: <a href="mailto:{{ site.Params.email }}">{{ site.Params.email }}</a>.</p>
+      <div class="hero-actions cv-actions">
+        <span class="btn-primary" aria-disabled="true" style="opacity:.45;cursor:default">Download PDF (coming soon)</span>
+      </div>
+      {{- end }}
     </div>
   </div>
 </section>

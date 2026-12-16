@@ -10,7 +10,8 @@
         <p class="ac-role">{{ $d.identity.role }}<br>{{ $d.identity.advisor }} · {{ $d.identity.location }}</p>
         <p class="ac-linkrow">
           <a href="mailto:{{ site.Params.email }}">Email</a><span aria-hidden="true"> / </span>
-          <a href="{{ site.Params.github }}" target="_blank" rel="noopener noreferrer">GitHub</a>
+          <a href="{{ site.Params.github }}" target="_blank" rel="noopener noreferrer">GitHub</a><span aria-hidden="true"> / </span>
+          <a href="{{ "/cv/" | relURL }}">CV</a>
         </p>
         <p class="ac-seeking">{{ $d.seeking }}</p>
       </div>
