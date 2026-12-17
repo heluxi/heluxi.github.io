@@ -47,10 +47,10 @@
   <!-- Forward Arrows -->
   <path d="M138 128 L162 128" stroke="#22559c" stroke-width="2" fill="none" marker-end="url(#arrB)"/>
   <path d="M360 128 L390 128" stroke="#22559c" stroke-width="2" fill="none" marker-end="url(#arrB)"/>
-  <text x="375" y="119" text-anchor="middle" font-size="9.2" fill="#22559c">/msl/pred</text>
+  <text x="377" y="54" text-anchor="middle" font-size="9.5" font-weight="600" fill="#22559c">/msl/prediction</text>
 
   <!-- Reverse Path: Voice to Text -->
-  <text x="26" y="220" font-size="11" font-weight="700" fill="#2e7d32" letter-spacing="0.4">SPEECH → TEXT HUD (REVERSE HRI LOOP)</text>
+  <text x="394" y="220" font-size="11" font-weight="700" fill="#2e7d32" letter-spacing="0.4">SPEECH → TEXT HUD (REVERSE LOOP)</text>
 
   <rect x="166" y="232" width="194" height="58" rx="9" fill="#ffffff" stroke="#2e7d32" stroke-width="1.6"/>
   <text x="263" y="255" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1b5e20">Live Display Overlay (4 s)</text>

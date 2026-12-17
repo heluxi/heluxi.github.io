@@ -90,8 +90,8 @@ The runtime system is packaged as a single launchable ROS package (`sign_languag
 Because labeled dynamic video samples for Malaysian Sign Language were limited, I implemented a landmark-based temporal augmentation pipeline and trained a lightweight spatio-temporal 3D CNN designed for real-time CPU/onboard inference:
 
 - **Landmark extraction:** MediaPipe HandLandmarker extracts 21 normalized 2D hand coordinates per frame (`42` features), reducing sensitivity to background clutter and lighting compared to raw RGB pixels.
-- **Temporal sequence synthesis:** For each source image, `create_augmented_sequences` generates 8 ten-frame sequences by applying base affine perturbations around the hand centroid (rotation within `&plusmn;12&deg;`, scale `0.92–1.08`, translation `&plusmn;0.04`) plus per-frame micro-variations (`&plusmn;2&deg;` rotation, `&plusmn;1%` scale, `&plusmn;0.015` shift), reshaped to `(10, 21, 2, 1)`.
-- **3D CNN architecture:** Three `Conv3D` blocks (`32 &rarr; 64 &rarr; 128`, kernel `(3, 3, 1)`, BatchNorm, `MaxPooling3D`, Dropout `0.3`), followed by `Dense(256)` &rarr; `Dense(128)` &rarr; 7-class Softmax trained with balanced class weights, early stopping, and learning-rate reduction on plateau.
+- **Temporal sequence synthesis:** For each source image, `create_augmented_sequences` generates 8 ten-frame sequences by applying base affine perturbations around the hand centroid (rotation within `±12°`, scale `0.92–1.08`, translation `±0.04`) plus per-frame micro-variations (`±2°` rotation, `±1%` scale, `±0.015` shift), reshaped to `(10, 21, 2, 1)`.
+- **3D CNN architecture:** Three `Conv3D` blocks (`32 → 64 → 128`, kernel `(3, 3, 1)`, BatchNorm, `MaxPooling3D`, Dropout `0.3`), followed by `Dense(256)` → `Dense(128)` → 7-class Softmax trained with balanced class weights, early stopping, and learning-rate reduction on plateau.
 - **Cross-environment deployment export:** Model weights were saved in legacy HDF5 format (`msl_3dcnn.h5`) under TensorFlow 2.13 compatibility constraints so the trained model loads reliably inside the robot's Ubuntu 20.04 / ROS Noetic runtime.
 
 ## 4. On-Robot Debugging & Engineering Lessons
@@ -173,8 +173,8 @@ Bringing the pipeline from offline notebooks onto the physical Juno2 platform su
 针对马来西亚手语动态视频样本有限的实际约束，我实现了基于关键点的时序数据增强管线，并训练了适配实时部署的轻量级 3D CNN 模型：
 
 - **关键点表征：** 使用 MediaPipe HandLandmarker 提取单帧 21 个归一化 2D 手部关键点，相比原始 RGB 图像更抗背景杂波与光照变化。
-- **10 帧时序样本合成：** 针对每张原始手部图像，围绕手部质心施加基础仿射扰动（旋转 `&plusmn;12&deg;`、缩放 `0.92–1.08`、平移 `&plusmn;0.04`）与逐帧微扰（`&plusmn;2&deg;` 旋转、`&plusmn;1%` 缩放、`&plusmn;0.015` 平移），生成 8 组 10 帧序列并重构为 `(10, 21, 2, 1)`。
-- **3D CNN 网络与训练：** 三层 `Conv3D` 模块（`32 &rarr; 64 &rarr; 128`，卷积核 `(3, 3, 1)`，配合 BatchNorm、MaxPool3D 与 Dropout `0.3`）接全连接层输出 7 类分类，采用类别平衡权重、早停与自适应学习率衰减。
+- **10 帧时序样本合成：** 针对每张原始手部图像，围绕手部质心施加基础仿射扰动（旋转 `±12°`、缩放 `0.92–1.08`、平移 `±0.04`）与逐帧微扰（`±2°` 旋转、`±1%` 缩放、`±0.015` 平移），生成 8 组 10 帧序列并重构为 `(10, 21, 2, 1)`。
+- **3D CNN 网络与训练：** 三层 `Conv3D` 模块（`32 → 64 → 128`，卷积核 `(3, 3, 1)`，配合 BatchNorm、MaxPool3D 与 Dropout `0.3`）接全连接层输出 7 类分类，采用类别平衡权重、早停与自适应学习率衰减。
 - **跨环境模型导出：** 针对 Ubuntu 20.04 / ROS Noetic 环境导出 TensorFlow 2.13 兼容的传统 HDF5 模型（`msl_3dcnn.h5`），确保在机载端稳定加载推理。
 
 ## 4. 实体机调试与工程经验总结
