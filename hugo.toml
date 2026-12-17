@@ -1,5 +1,5 @@
 baseURL = "https://heluxi.github.io/"
-title = "He Luxi"
+title = "Luxi He"
 locale = "en-gb"
 enableRobotsTXT = true
 buildDrafts = false
@@ -13,39 +13,53 @@ disableKinds = ["taxonomy", "term", "rss"]
   [markup.goldmark]
     [markup.goldmark.renderer]
       unsafe = true
+    [markup.goldmark.extensions]
+      typographer = false
 
 [params]
-  author = "He Luxi"
-  siteName = "Personal Academic & Research Portfolio — He Luxi"
+  author = "Luxi He"
+  siteName = "Luxi He — Embodied AI & Autonomous Robotics"
   email = "heluxi0131@gmail.com"
   github = "https://github.com/heluxi"
-  # cvFile = "He_Luxi_CV.pdf"  # set once the final CV PDF is in static/
+  # cvFile = "Luxi_He_CV.pdf"  # set once the final CV PDF is placed in static/
   avatar = "avatar.jpg"
   lastUpdated = "December 2026"
-  description = "Personal academic and research portfolio of He Luxi, Master of Artificial Intelligence student at Universiti Malaya, working on multi-robot decision-making under imperfect communication."
+  lastUpdatedZh = "2026 年 12 月"
+  description = "Academic research portfolio of Luxi He, Master of Artificial Intelligence student at Universiti Malaya, working on embodied AI, autonomous robotics, and multi-robot decision-making."
 
 [menus]
   [[menus.main]]
+    identifier = "home"
     name = "Home"
     url = "/"
     weight = 10
+    [menus.main.params]
+      zh = "首页"
   [[menus.main]]
+    identifier = "research"
     name = "Research"
     url = "/research/"
     weight = 20
+    [menus.main.params]
+      zh = "研究"
   [[menus.main]]
+    identifier = "projects"
     name = "Projects"
     url = "/projects/"
     weight = 30
+    [menus.main.params]
+      zh = "项目"
   [[menus.main]]
-    name = "Publications"
-    url = "/publications/"
-    weight = 40
-  [[menus.main]]
+    identifier = "cv"
     name = "CV"
     url = "/cv/"
-    weight = 50
+    weight = 40
+    [menus.main.params]
+      zh = "简历"
   [[menus.main]]
+    identifier = "contact"
     name = "Contact"
     url = "/contact/"
-    weight = 60
+    weight = 50
+    [menus.main.params]
+      zh = "联系"

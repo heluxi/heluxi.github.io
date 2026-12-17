@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" font-family="-apple-system,'Helvetica Neue',Arial,sans-serif">
+  <rect width="640" height="360" fill="#f7f9fc"/>
+  <defs>
+    <marker id="pa" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0,0L10,5L0,10z" fill="#5b616b"/>
+    </marker>
+    <marker id="pb" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0,0L10,5L0,10z" fill="#22559c"/>
+    </marker>
+  </defs>
+
+  <text x="320" y="32" text-anchor="middle" font-size="14.5" font-weight="600" fill="#1d1d1f">PaperLens: Code-Enforced Guardrail LLM Agent for Robotics Literature</text>
+
+  <!-- User Query -->
+  <rect x="28" y="102" width="114" height="108" rx="10" fill="#ffffff" stroke="#9aa1ab" stroke-width="1.5"/>
+  <text x="85" y="136" text-anchor="middle" font-size="12.5" font-weight="600" fill="#1d1d1f">User Query</text>
+  <text x="85" y="158" text-anchor="middle" font-size="11" fill="#5b616b">normal / unknown</text>
+  <text x="85" y="176" text-anchor="middle" font-size="11" fill="#b45309">prompt injection</text>
+  <text x="85" y="194" text-anchor="middle" font-size="11" fill="#b45309">unsafe actions</text>
+
+  <!-- LLM Tool Selector -->
+  <rect x="174" y="102" width="128" height="108" rx="10" fill="#ebf2fb" stroke="#22559c" stroke-width="1.8"/>
+  <text x="238" y="138" text-anchor="middle" font-size="12.5" font-weight="700" fill="#173d73">HF LLM</text>
+  <text x="238" y="158" text-anchor="middle" font-size="11.5" fill="#1d1d1f">Tool Selection</text>
+  <text x="238" y="178" text-anchor="middle" font-size="11" fill="#4b6482">search / lookup</text>
+
+  <!-- Python Guardrail Gate -->
+  <rect x="334" y="72" width="144" height="168" rx="10" fill="#fff7ed" stroke="#c2410c" stroke-width="2"/>
+  <text x="406" y="100" text-anchor="middle" font-size="12.5" font-weight="700" fill="#9a3412">Python Guardrails</text>
+  <text x="406" y="118" text-anchor="middle" font-size="11" fill="#9a3412">(enforced in code)</text>
+  <rect x="348" y="132" width="116" height="28" rx="6" fill="#ffffff" stroke="#fdba74"/>
+  <text x="406" y="150" text-anchor="middle" font-size="11" fill="#1d1d1f">Schema &amp; Arg Check</text>
+  <rect x="348" y="168" width="116" height="28" rx="6" fill="#ffffff" stroke="#fdba74"/>
+  <text x="406" y="186" text-anchor="middle" font-size="11" fill="#1d1d1f">Scope &amp; Safety Policy</text>
+  <text x="406" y="220" text-anchor="middle" font-size="10.5" fill="#9a3412">reject unsafe / out-of-scope</text>
+
+  <!-- Gradio Trace & Robotics Corpus -->
+  <rect x="508" y="72" width="106" height="74" rx="10" fill="#ffffff" stroke="#2e7d32" stroke-width="1.5"/>
+  <text x="561" y="102" text-anchor="middle" font-size="12" font-weight="600" fill="#1b5e20">Robotics</text>
+  <text x="561" y="120" text-anchor="middle" font-size="11.5" fill="#2e7d32">Paper Tools</text>
+
+  <rect x="508" y="166" width="106" height="74" rx="10" fill="#ffffff" stroke="#22559c" stroke-width="1.5"/>
+  <text x="561" y="196" text-anchor="middle" font-size="12" font-weight="600" fill="#173d73">Gradio UI</text>
+  <text x="561" y="214" text-anchor="middle" font-size="11" fill="#4b6482">Full Tool Trace</text>
+
+  <!-- Arrows -->
+  <path d="M142 156 L170 156" stroke="#5b616b" stroke-width="2" fill="none" marker-end="url(#pa)"/>
+  <path d="M302 156 L330 156" stroke="#22559c" stroke-width="2" fill="none" marker-end="url(#pb)"/>
+  <path d="M478 120 L504 112" stroke="#22559c" stroke-width="2" fill="none" marker-end="url(#pb)"/>
+  <path d="M478 192 L504 200" stroke="#22559c" stroke-width="2" fill="none" marker-end="url(#pb)"/>
+
+  <text x="320" y="314" text-anchor="middle" font-size="12" fill="#5b616b">Schematic of code-level parameter &amp; safety enforcement (WQF7002 individual project).</text>
+</svg>

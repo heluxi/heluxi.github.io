@@ -1,15 +1,29 @@
 {{- define "main" -}}
-{{- $d := hugo.Data.site -}}
-<section class="section surface-light page-top-section">
-  <div class="container">
-    <h1 class="page-title">{{ .Title }}</h1>
-    <p class="section-lead">{{ $d.contact.lead }}</p>
-    <dl class="ac-contact">
-      <dt>Email</dt><dd><a href="mailto:{{ site.Params.email }}">{{ site.Params.email }}</a></dd>
-      <dt>GitHub</dt><dd><a href="{{ site.Params.github }}" target="_blank" rel="noopener noreferrer">github.com/heluxi</a></dd>
-      <dt>Affiliation</dt><dd>Faculty of Computer Science and Information Technology, Universiti Malaya</dd>
-      <dt>Location</dt><dd>{{ $d.identity.location }}</dd>
-    </dl>
+<div class="wrap">
+  <div class="page-header">
+    <div class="page-eyebrow"><span class="l-en">Get in Touch</span><span class="l-zh">联系方式</span></div>
+    <h1 class="page-title"><span class="l-en">Contact</span><span class="l-zh">联系我</span></h1>
+    <p class="page-lead">
+      <span class="l-en">I welcome discussions on fully funded PhD opportunities starting in 2028, as well as research collaborations in robotics and embodied AI. Email is the best way to reach me.</span>
+      <span class="l-zh">欢迎交流 2028 年入学的全奖博士机会，以及机器人与具身智能方向的科研合作。邮件是最便捷的联系方式。</span>
+    </p>
   </div>
-</section>
+
+  <dl class="contact-list">
+    <dt><span class="l-en">Email</span><span class="l-zh">邮箱</span></dt>
+    <dd><a href="mailto:{{ site.Params.email }}">{{ site.Params.email }}</a></dd>
+    <dt>GitHub</dt>
+    <dd><a href="{{ site.Params.github }}" target="_blank" rel="noopener noreferrer">github.com/heluxi</a></dd>
+    <dt><span class="l-en">Affiliation</span><span class="l-zh">所属院系</span></dt>
+    <dd>
+      <span class="l-en">Faculty of Computer Science and Information Technology, Universiti Malaya</span>
+      <span class="l-zh">马来亚大学计算机科学与信息技术学院（FSKTM, Universiti Malaya）</span>
+    </dd>
+    <dt><span class="l-en">Location</span><span class="l-zh">所在地</span></dt>
+    <dd>
+      <span class="l-en">Kuala Lumpur, Malaysia</span>
+      <span class="l-zh">马来西亚 · 吉隆坡</span>
+    </dd>
+  </dl>
+</div>
 {{- end -}}

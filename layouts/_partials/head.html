@@ -1,25 +1,23 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>{{ if .IsHome }}{{ site.Params.siteName }}{{ else }}{{ .Title }} — He Luxi{{ end }}</title>
+<title>{{ if .IsHome }}{{ site.Params.siteName }}{{ else }}{{ .Title }} — {{ site.Params.author }}{{ end }}</title>
 <meta name="description" content="{{ .Description | default site.Params.description }}">
 <meta name="author" content="{{ site.Params.author }}">
 <link rel="canonical" href="{{ .Permalink }}">
-<meta property="og:title" content="{{ if .IsHome }}{{ site.Params.siteName }}{{ else }}{{ .Title }} — He Luxi{{ end }}">
+<meta property="og:title" content="{{ if .IsHome }}{{ site.Params.siteName }}{{ else }}{{ .Title }} — {{ site.Params.author }}{{ end }}">
 <meta property="og:description" content="{{ .Description | default site.Params.description }}">
 <meta property="og:type" content="website">
 <meta property="og:url" content="{{ .Permalink }}">
 <script>
   (function () {
-    var saved = localStorage.getItem("pref-theme");
-    if (saved === "dark" || saved === "light") {
-      document.documentElement.dataset.theme = saved;
-    } else if (window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches) {
-      document.documentElement.dataset.theme = "dark";
-    } else {
-      document.documentElement.dataset.theme = "light";
-    }
-    document.documentElement.classList.add("js-ready");
+    try {
+      var saved = localStorage.getItem("pref-lang");
+      if (saved === "zh" || saved === "en") {
+        document.documentElement.dataset.lang = saved;
+        document.documentElement.lang = saved === "zh" ? "zh-CN" : "en";
+      }
+    } catch (e) {}
   })();
 </script>
-{{- $css := slice (resources.Get "css/main.css") (resources.Get "css/academic.css") | resources.Concat "css/site.css" | resources.Minify | fingerprint }}
+{{- $css := resources.Get "css/editorial.css" | resources.Minify | fingerprint }}
 <link rel="stylesheet" href="{{ $css.RelPermalink }}" integrity="{{ $css.Data.Integrity }}" crossorigin="anonymous">

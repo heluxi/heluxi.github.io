@@ -1,27 +1,87 @@
 {{- define "main" -}}
-<section class="section surface-light page-top-section">
-  <div class="container prose-container">
-    <h1 class="page-title">{{ .Title }}</h1>
-    <article class="prose-body">{{ .Content }}</article>
+<div class="wrap">
+  <div class="page-header">
+    <div class="page-eyebrow"><span class="l-en">Research Vision &amp; Trajectory</span><span class="l-zh">研究愿景与路线</span></div>
+    <h1 class="page-title"><span class="l-en">Research</span><span class="l-zh">研究方向</span></h1>
+    <p class="page-lead">
+      <span class="l-en">Embodied AI, autonomous decision-making, and multi-robot coordination under delayed, incomplete, and uncertain information.</span>
+      <span class="l-zh">面向不确定、延迟与非完整信息环境的具身智能、自主决策与多机器人协同研究。</span>
+    </p>
   </div>
-  <div class="container-wide">
-    <div class="ac-grid ac-grid-1">
-      {{- range (index hugo.Data.site.projects 0).items }}{{ partial "project-card.html" . }}{{ end }}
+
+  <div class="prose-body" style="max-width: 820px;">
+    <div class="l-en">
+      <h2>Research vision</h2>
+      <p>I am interested in how autonomous robots perceive, learn, make decisions, and coordinate reliably in real-world environments where observations and communication are delayed, noisy, or incomplete.</p>
+      <p>In my master's research at Universiti Malaya, I studied a concrete instance of this question: how communication delay and packet loss bias role assignment and guidance in multi-robot cooperative beacon search. I designed a two-layer receiver-side correction framework (CAPG) evaluated in six frozen-protocol prospective simulation studies. Alongside this work, my hands-on deployment of a bidirectional ROS Noetic sign-language interaction system on a physical service robot (Juno2) and my background in C++/CUDA numerical simulation motivate my long-term goal of bridging rigorous algorithmic reasoning with physical embodied systems.</p>
+
+      <h2>Future directions</h2>
+      <ul>
+        <li><strong>Embodied AI &amp; robot learning.</strong> Moving beyond hand-crafted delay corrections toward learned policies (e.g., multi-agent reinforcement learning and visuomotor imitation learning) that explicitly handle observation latency and partial state information.</li>
+        <li><strong>Sim-to-real &amp; physical robotics.</strong> Extending multi-robot coordination algorithms to range-limited networks, heterogeneous teams, ROS 2/Gazebo physics validation, and physical robot platforms.</li>
+        <li><strong>Scalable &amp; reproducible simulation.</strong> GPU-parallel simulation and frozen-protocol replayable evaluation pipelines for systematic robotics benchmarking.</li>
+      </ul>
+    </div>
+
+    <div class="l-zh">
+      <h2>研究愿景</h2>
+      <p>我关注自主机器人如何在观测与通信存在延迟、噪声与缺失的真实环境中实现稳健的感知、学习、决策与协同。</p>
+      <p>在马来亚大学的硕士研究中，我围绕这一核心问题切入了一个具体场景：通信延迟与丢包如何在多机器人协同信标搜索中导致角色自排序偏差与引导失效，并设计了在六项冻结协议前瞻性仿真研究中完成验证的双层接收端修正框架（CAPG）。与此同时，在实体服务机器人（Juno2）上部署双向 ROS Noetic 手语交互系统的实践，以及此前 C++/CUDA 大规模数值仿真工程背景，共同支撑我将严谨算法推理推向真实具身机器人系统的长期研究目标。</p>
+
+      <h2>未来探索方向</h2>
+      <ul>
+        <li><strong>具身智能与机器人学习：</strong>从手工设计延迟纠偏走向可学习策略（如显式处理观测时延与非完整状态的多智能体强化学习与视觉运动示教学习）。</li>
+        <li><strong>从仿真走向实体机器人：</strong>将多机器人协同算法拓展至通信距离受限网络、异构团队、ROS 2/Gazebo 物理仿真验证以及实体机器人平台。</li>
+        <li><strong>可扩展与可复现仿真底座：</strong>结合 GPU 并行仿真与冻结协议可重放评估管线，建立高可信的机器人算法基准测试流程。</li>
+      </ul>
     </div>
   </div>
-</section>
-<section class="section surface-dark">
-  <div class="container">
-    <h2 class="section-title">Illustration</h2>
-    <p class="section-lead">Illustrative animation of a robot team searching for a beacon over intermittent links. It is not output from my experiments.</p>
-    <div class="swarm-stage">
-      <canvas id="swarm-canvas" class="swarm-canvas" role="img" aria-label="Illustrative animation of twenty robots searching towards a beacon with intermittent communication links"></canvas>
-      <div class="swarm-legend">
-        <span class="legend-item"><span class="legend-dot legend-robot"></span>Robot</span>
-        <span class="legend-item"><span class="legend-dot legend-beacon"></span>Beacon</span>
-        <span class="legend-item"><span class="legend-line"></span>Intermittent link</span>
+
+  <section style="padding-top: 8px;">
+    <div class="sec-head">
+      <h2 class="sec-title"><span class="l-en">Current Research Project</span><span class="l-zh">当前硕士核心研究</span></h2>
+    </div>
+    <article class="paper-row warm-featured">
+      <div class="paper-thumb" data-zoom-src="{{ "images/capg-problem.svg" | relURL }}" data-zoom-title="CAPG: Communication-Aware Multi-Robot Search">
+        <img src="{{ "images/capg-problem.svg" | relURL }}" alt="CAPG diagram">
+        <span class="zoom-hint"><span class="l-en">Zoom</span><span class="l-zh">放大</span></span>
+      </div>
+      <div>
+        <div class="paper-title">
+          <span class="l-en">Communication-Aware Potential Guidance (CAPG)</span>
+          <span class="l-zh">面向通信延迟下多机器人协同搜索的通信感知势能引导方法（CAPG）</span>
+        </div>
+        <div class="paper-meta">
+          <span class="l-en"><span class="pill-tag">In Progress</span> WQF7023 AI Research Project, Universiti Malaya &middot; Advised by Dr Zati Hakim Azizul Hasan</span>
+          <span class="l-zh"><span class="pill-tag">进行中</span> 马来亚大学 WQF7023 人工智能研究项目 &middot; 导师：Dr Zati Hakim Azizul Hasan</span>
+        </div>
+        <p class="paper-desc">
+          <span class="l-en">Two-layer receiver-side corrections (information-state layer + role-search layer) for role-based particle swarm multi-robot search under delayed and lossy channels, leaving message contents and transmission schedules unchanged.</span>
+          <span class="l-zh">面向延迟与丢包信道下的分工粒子群多机器人搜索，提出不改变消息内容与发送节拍的双层接收端修正机制（信息状态层 + 角色搜索层）。</span>
+        </p>
+        <div class="paper-links">
+          <a href="{{ "/research/capg/" | relURL }}"><span class="l-en">Read full CAPG project page &rsaquo;</span><span class="l-zh">阅读 CAPG 完整研究专题页 &rsaquo;</span></a>
+        </div>
+      </div>
+    </article>
+  </section>
+
+  <section style="padding-top: 8px;">
+    <div class="swarm-card">
+      <h2><span class="l-en">Illustrative Swarm Visualization</span><span class="l-zh">概念动画示意</span></h2>
+      <p>
+        <span class="l-en">Illustrative animation of a robot team searching for a beacon over intermittent links. It is not output from my experiments.</span>
+        <span class="l-zh">机器人集群在间歇通信链路下搜索信标的示意动画（仅作直观概念演示，并非实际实验输出）。</span>
+      </p>
+      <div class="swarm-stage">
+        <canvas id="swarm-canvas" class="swarm-canvas" role="img" aria-label="Illustrative animation of twenty robots searching towards a beacon with intermittent communication links"></canvas>
+        <div class="swarm-legend">
+          <span class="legend-item"><span class="legend-dot legend-robot"></span><span class="l-en">Robot</span><span class="l-zh">机器人</span></span>
+          <span class="legend-item"><span class="legend-dot legend-beacon"></span><span class="l-en">Beacon</span><span class="l-zh">信标</span></span>
+          <span class="legend-item"><span class="legend-line"></span><span class="l-en">Intermittent link</span><span class="l-zh">间歇通信链路</span></span>
+        </div>
       </div>
     </div>
-  </div>
-</section>
+  </section>
+</div>
 {{- end -}}

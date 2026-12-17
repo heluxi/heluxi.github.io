@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" font-family="-apple-system,'Helvetica Neue',Arial,sans-serif">
+  <rect width="640" height="360" fill="#f7f9fc"/>
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0,0L10,5L0,10z" fill="#5b616b"/>
+    </marker>
+    <marker id="arrB" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0,0L10,5L0,10z" fill="#22559c"/>
+    </marker>
+    <marker id="arrG" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0,0L10,5L0,10z" fill="#2e7d32"/>
+    </marker>
+  </defs>
+
+  <text x="320" y="28" text-anchor="middle" font-size="14" font-weight="700" fill="#1d1d1f">Bidirectional MSL Human-Robot Interaction (Juno2 · ROS Noetic)</text>
+
+  <!-- Forward Path Label -->
+  <text x="26" y="54" font-size="11" font-weight="700" fill="#22559c" letter-spacing="0.4">SIGN → SPEECH (FORWARD ROS PIPELINE)</text>
+
+  <!-- Node 1: usb_cam -->
+  <rect x="24" y="64" width="114" height="128" rx="9" fill="#ffffff" stroke="#9aa1ab" stroke-width="1.5"/>
+  <text x="81" y="88" text-anchor="middle" font-size="12" font-weight="700" fill="#1d1d1f">/usb_cam</text>
+  <text x="81" y="106" text-anchor="middle" font-size="10.5" fill="#5b616b">Camera Stream</text>
+  <rect x="36" y="122" width="90" height="24" rx="5" fill="#f3f5f8" stroke="#cbd2d9"/>
+  <text x="81" y="138" text-anchor="middle" font-size="9.8" fill="#1d1d1f">/camera/image_raw</text>
+  <text x="81" y="172" text-anchor="middle" font-size="10" fill="#5b616b">Juno2 RGB Feed</text>
+
+  <!-- Node 2: msl_detector -->
+  <rect x="166" y="64" width="194" height="128" rx="9" fill="#ebf2fb" stroke="#22559c" stroke-width="2"/>
+  <text x="263" y="86" text-anchor="middle" font-size="12.5" font-weight="700" fill="#173d73">/msl_detector</text>
+  <rect x="178" y="96" width="170" height="24" rx="5" fill="#ffffff" stroke="#22559c"/>
+  <text x="263" y="112" text-anchor="middle" font-size="10.5" fill="#1d1d1f">MediaPipe 21 Landmarks (10f)</text>
+  <rect x="178" y="126" width="170" height="24" rx="5" fill="#ffffff" stroke="#22559c"/>
+  <text x="263" y="142" text-anchor="middle" font-size="10.5" fill="#1d1d1f">3D CNN (32→64→128) · 7 MSL</text>
+  <rect x="178" y="156" width="170" height="24" rx="5" fill="#ffffff" stroke="#22559c"/>
+  <text x="263" y="172" text-anchor="middle" font-size="10.5" fill="#1d1d1f">8-Frame Vote + Live HUD</text>
+
+  <!-- Node 3: msl_sound + soundplay_node -->
+  <rect x="394" y="64" width="222" height="128" rx="9" fill="#f3ede4" stroke="#9c7e54" stroke-width="1.8"/>
+  <text x="505" y="86" text-anchor="middle" font-size="12.5" font-weight="700" fill="#3e2f1c">/msl_sound + /soundplay_node</text>
+  <rect x="410" y="98" width="190" height="26" rx="5" fill="#ffffff" stroke="#c7b299"/>
+  <text x="505" y="115" text-anchor="middle" font-size="10.5" fill="#3e2f1c">12-Frame Debounce + 2.0s Cooldown</text>
+  <rect x="410" y="132" width="190" height="26" rx="5" fill="#ffffff" stroke="#c7b299"/>
+  <text x="505" y="149" text-anchor="middle" font-size="10.5" fill="#3e2f1c">Malay .wav / Festival TTS Audio</text>
+  <text x="505" y="178" text-anchor="middle" font-size="10" fill="#6b563a">pub: /msl/spoken_word</text>
+
+  <!-- Forward Arrows -->
+  <path d="M138 128 L162 128" stroke="#22559c" stroke-width="2" fill="none" marker-end="url(#arrB)"/>
+  <path d="M360 128 L390 128" stroke="#22559c" stroke-width="2" fill="none" marker-end="url(#arrB)"/>
+  <text x="375" y="119" text-anchor="middle" font-size="9.2" fill="#22559c">/msl/pred</text>
+
+  <!-- Reverse Path: Voice to Text -->
+  <text x="26" y="220" font-size="11" font-weight="700" fill="#2e7d32" letter-spacing="0.4">SPEECH → TEXT HUD (REVERSE HRI LOOP)</text>
+
+  <rect x="166" y="232" width="194" height="58" rx="9" fill="#ffffff" stroke="#2e7d32" stroke-width="1.6"/>
+  <text x="263" y="255" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1b5e20">Live Display Overlay (4 s)</text>
+  <text x="263" y="274" text-anchor="middle" font-size="10.5" fill="#2e7d32">sub: /msl/voice_text → /msl/image</text>
+
+  <rect x="394" y="232" width="222" height="58" rx="9" fill="#e8f5e9" stroke="#2e7d32" stroke-width="1.8"/>
+  <text x="505" y="254" text-anchor="middle" font-size="12" font-weight="700" fill="#1b5e20">/msl_voice_to_text</text>
+  <text x="505" y="273" text-anchor="middle" font-size="10.5" fill="#2e7d32">Mic (ms-MY / Vosk offline) → /msl/voice_text</text>
+
+  <!-- Reverse Arrows -->
+  <path d="M394 261 L364 261" stroke="#2e7d32" stroke-width="2" fill="none" marker-end="url(#arrG)"/>
+  <path d="M263 232 L263 196" stroke="#2e7d32" stroke-width="2" stroke-dasharray="4 3" fill="none" marker-end="url(#arrG)"/>
+
+  <text x="320" y="316" text-anchor="middle" font-size="11.8" fill="#173d73" font-weight="600">My role: 3D CNN training · landmark sequence augmentation · on-robot Juno2 debugging</text>
+  <text x="320" y="340" text-anchor="middle" font-size="11.5" fill="#5b616b">Verified 5-node ROS Noetic package (sign_language · WQF7010 team project); real robot media to follow.</text>
+</svg>

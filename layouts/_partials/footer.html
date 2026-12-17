@@ -1,12 +1,29 @@
 <footer class="site-footer">
-  <div class="container footer-inner">
-    <span class="footer-copy">© 2026 He Luxi · Last updated {{ site.Params.lastUpdated }}</span>
-    <span class="footer-links">
+  <div class="wrap footer-inner">
+    <span>
+      <span class="l-en">&copy; 2026 Luxi He &middot; Last updated {{ site.Params.lastUpdated }}</span>
+      <span class="l-zh">&copy; 2026 Luxi He · 何露希 &middot; 更新于 {{ site.Params.lastUpdatedZh }}</span>
+    </span>
+    <span>
       <a href="mailto:{{ site.Params.email }}">{{ site.Params.email }}</a>
-      <span aria-hidden="true">·</span>
+      <span aria-hidden="true"> &middot; </span>
       <a href="{{ site.Params.github }}" target="_blank" rel="noopener noreferrer">GitHub</a>
     </span>
   </div>
 </footer>
+
+<div class="modal-backdrop" id="zoomModal" role="dialog" aria-modal="true" aria-labelledby="zoomTitle">
+  <div class="modal-box">
+    <div class="modal-head">
+      <strong id="zoomTitle">Schematic</strong>
+      <button class="modal-close" id="zoomClose" type="button">
+        <span class="l-en">Close &times;</span>
+        <span class="l-zh">关闭 &times;</span>
+      </button>
+    </div>
+    <img id="zoomImg" src="" alt="Enlarged schematic">
+  </div>
+</div>
+
 {{- $js := resources.Get "js/main.js" | resources.Minify | fingerprint }}
 <script src="{{ $js.RelPermalink }}" integrity="{{ $js.Data.Integrity }}" crossorigin="anonymous" defer></script>

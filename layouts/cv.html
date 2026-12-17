@@ -1,28 +1,42 @@
 {{- define "main" -}}
-<section class="section surface-light page-top-section">
-  <div class="container">
-    <div data-reveal>
-      <h1 class="page-title">{{ .Title }}</h1>
-      {{- with site.Params.cvFile }}
-      {{- $pdfURL := . | relURL }}
-      <p class="section-lead">A two-page academic CV. Last updated {{ site.Params.lastUpdated }}.</p>
-      <div class="hero-actions cv-actions">
-        <a class="btn-primary" href="{{ $pdfURL }}" download="He_Luxi_CV.pdf">Download PDF</a>
-        <a class="btn-link" href="{{ $pdfURL }}" target="_blank" rel="noopener noreferrer">Open in new tab ›</a>
-      </div>
-    </div>
-    <div class="cv-frame-wrap" data-reveal>
-      <object class="cv-frame" data="{{ $pdfURL }}#view=FitH" type="application/pdf" aria-label="Curriculum Vitae PDF">
-        <div class="cv-fallback"><a class="btn-primary" href="{{ $pdfURL }}" download="He_Luxi_CV.pdf">Download PDF</a></div>
-      </object>
-      {{- else }}
-      <p class="section-lead">The PDF version of my CV is being updated and will be posted here soon.</p>
-      <p>In the meantime, my current CV is available on request: <a href="mailto:{{ site.Params.email }}">{{ site.Params.email }}</a>.</p>
-      <div class="hero-actions cv-actions">
-        <span class="btn-primary" aria-disabled="true" style="opacity:.45;cursor:default">Download PDF (coming soon)</span>
-      </div>
-      {{- end }}
-    </div>
+<div class="wrap">
+  <div class="page-header">
+    <div class="page-eyebrow"><span class="l-en">Curriculum Vitae</span><span class="l-zh">学术简历</span></div>
+    <h1 class="page-title"><span class="l-en">Academic CV</span><span class="l-zh">学术简历（Academic CV）</span></h1>
   </div>
-</section>
+
+  <div class="cv-box">
+    {{- with site.Params.cvFile }}
+      {{- $pdfURL := . | relURL }}
+      <p style="margin-bottom: 14px; color: var(--text-secondary);">
+        <span class="l-en">Two-page academic CV. Last updated {{ site.Params.lastUpdated }}.</span>
+        <span class="l-zh">两页英文学术简历。更新于 {{ site.Params.lastUpdatedZh }}。</span>
+      </p>
+      <div style="display:flex; gap:12px; flex-wrap:wrap; align-items:center;">
+        <a class="btn-primary" href="{{ $pdfURL }}" download="Luxi_He_CV.pdf">
+          <span class="l-en">Download PDF</span><span class="l-zh">下载 PDF</span>
+        </a>
+        <a href="{{ $pdfURL }}" target="_blank" rel="noopener noreferrer" style="font-weight:600;">
+          <span class="l-en">Open in new tab &rsaquo;</span><span class="l-zh">新标签页打开 &rsaquo;</span>
+        </a>
+      </div>
+      <object class="cv-frame" data="{{ $pdfURL }}#view=FitH" type="application/pdf" aria-label="Curriculum Vitae PDF">
+        <p style="margin-top: 12px;"><a class="btn-primary" href="{{ $pdfURL }}" download="Luxi_He_CV.pdf">Download PDF</a></p>
+      </object>
+    {{- else }}
+      <p style="margin-bottom: 10px; font-size: 16px; color: var(--text);">
+        <span class="l-en">The PDF version of my academic CV is currently being finalized and will be posted here soon.</span>
+        <span class="l-zh">最新版英文学术简历 PDF 正在最终定稿中，完成后将第一时间在此提供下载。</span>
+      </p>
+      <p style="margin-bottom: 18px; color: var(--text-secondary);">
+        <span class="l-en">In the meantime, my current CV is available on request via email: <a href="mailto:{{ site.Params.email }}">{{ site.Params.email }}</a>.</span>
+        <span class="l-zh">如需提前查阅当前版本简历，欢迎直接邮件联系：<a href="mailto:{{ site.Params.email }}">{{ site.Params.email }}</a>。</span>
+      </p>
+      <span class="btn-disabled" aria-disabled="true">
+        <span class="l-en">Download PDF (coming soon)</span>
+        <span class="l-zh">下载 PDF（即将上线）</span>
+      </span>
+    {{- end }}
+  </div>
+</div>
 {{- end -}}

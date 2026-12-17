@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" font-family="-apple-system,'Helvetica Neue',Arial,sans-serif">
+  <rect width="640" height="360" fill="#f7f9fc"/>
+  <defs>
+    <marker id="xa" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0,0L10,5L0,10z" fill="#5b616b"/>
+    </marker>
+    <marker id="xb" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0,0L10,5L0,10z" fill="#22559c"/>
+    </marker>
+  </defs>
+
+  <text x="320" y="32" text-anchor="middle" font-size="14.5" font-weight="600" fill="#1d1d1f">Verifying Saliency &amp; Post-Hoc Explanations (WQF7009 XAI Studies)</text>
+
+  <!-- Inputs & Models -->
+  <rect x="28" y="68" width="144" height="84" rx="10" fill="#ffffff" stroke="#9aa1ab" stroke-width="1.5"/>
+  <text x="100" y="96" text-anchor="middle" font-size="12.5" font-weight="600" fill="#1d1d1f">Brain-Tumor MRI</text>
+  <text x="100" y="116" text-anchor="middle" font-size="11.5" fill="#5b616b">VGG16 · LRP vs Grad-CAM</text>
+  <text x="100" y="136" text-anchor="middle" font-size="11" fill="#4b6482">patient &amp; clinician views</text>
+
+  <rect x="28" y="172" width="144" height="84" rx="10" fill="#ffffff" stroke="#9aa1ab" stroke-width="1.5"/>
+  <text x="100" y="200" text-anchor="middle" font-size="12.5" font-weight="600" fill="#1d1d1f">Chest Radiographs</text>
+  <text x="100" y="220" text-anchor="middle" font-size="11.5" fill="#5b616b">584 held-out · 3 CNNs</text>
+  <text x="100" y="240" text-anchor="middle" font-size="11" fill="#4b6482">MobileNetV2 · Grad-CAM/LIME</text>
+
+  <!-- Verification Gate -->
+  <rect x="218" y="68" width="212" height="188" rx="12" fill="#ebf2fb" stroke="#22559c" stroke-width="2"/>
+  <text x="324" y="96" text-anchor="middle" font-size="13" font-weight="700" fill="#173d73">Faithfulness &amp; Stability Checks</text>
+  <rect x="236" y="112" width="176" height="36" rx="7" fill="#ffffff" stroke="#22559c"/>
+  <text x="324" y="134" text-anchor="middle" font-size="11.5" fill="#1d1d1f">Deletion &amp; Insertion Curves</text>
+  <rect x="236" y="158" width="176" height="36" rx="7" fill="#ffffff" stroke="#22559c"/>
+  <text x="324" y="180" text-anchor="middle" font-size="11.5" fill="#1d1d1f">Model-Randomization Test</text>
+  <rect x="236" y="204" width="176" height="36" rx="7" fill="#ffffff" stroke="#22559c"/>
+  <text x="324" y="226" text-anchor="middle" font-size="11.5" fill="#1d1d1f">LIME 3-Seed Consistency</text>
+
+  <!-- Outcome -->
+  <rect x="470" y="102" width="142" height="120" rx="10" fill="#e8f5e9" stroke="#2e7d32" stroke-width="1.8"/>
+  <text x="541" y="136" text-anchor="middle" font-size="12.5" font-weight="700" fill="#1b5e20">Audited</text>
+  <text x="541" y="156" text-anchor="middle" font-size="12.5" font-weight="700" fill="#1b5e20">Reliability</text>
+  <text x="541" y="182" text-anchor="middle" font-size="11" fill="#2e7d32">beyond heatmaps:</text>
+  <text x="541" y="198" text-anchor="middle" font-size="11" fill="#2e7d32">leakage-free folds &amp;</text>
+  <text x="541" y="214" text-anchor="middle" font-size="11" fill="#2e7d32">verifiable attribution</text>
+
+  <path d="M172 110 L214 130" stroke="#5b616b" stroke-width="2" fill="none" marker-end="url(#xa)"/>
+  <path d="M172 214 L214 194" stroke="#5b616b" stroke-width="2" fill="none" marker-end="url(#xa)"/>
+  <path d="M430 162 L466 162" stroke="#22559c" stroke-width="2.2" fill="none" marker-end="url(#xb)"/>
+
+  <text x="320" y="314" text-anchor="middle" font-size="12" fill="#5b616b">Schematic of explanation verification workflow (WQF7009 individual assignments; real figures to follow).</text>
+</svg>

@@ -1,12 +1,13 @@
 {{- define "main" -}}
-<section class="section surface-light page-top-section">
-  <div class="container hero-inner">
-    <p class="eyebrow">404</p>
-    <h1 class="hero-title">Page not found.</h1>
-    <p class="hero-subtitle">The page you requested does not exist.</p>
-    <div class="hero-actions">
-      <a class="btn-primary" href="{{ "/" | relURL }}">Back to Home</a>
-    </div>
-  </div>
-</section>
+<div class="wrap" style="padding: 80px 28px; text-align: center;">
+  <h1 class="page-title">404</h1>
+  <p class="page-lead" style="margin: 0 auto 22px;">
+    <span class="l-en">The page you are looking for could not be found.</span>
+    <span class="l-zh">未找到您访问的页面。</span>
+  </p>
+  <a class="btn-primary" href="{{ "/" | relURL }}">
+    <span class="l-en">Back to Home</span>
+    <span class="l-zh">返回首页</span>
+  </a>
+</div>
 {{- end -}}

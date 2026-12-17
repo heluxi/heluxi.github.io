@@ -1,5 +1,5 @@
 ---
-title: "Publications"
+title: "Research Outputs"
 layout: "publications"
-description: "Publications and manuscripts of He Luxi."
+description: "Manuscripts in preparation and public software repositories by Luxi He."
 ---

@@ -1,14 +1,29 @@
 {{- define "main" -}}
-{{- $d := hugo.Data.site -}}
-<section class="section surface-light page-top-section">
-  <div class="container">
-    <h1 class="page-title">{{ .Title }}</h1>
-    <h2 class="ac-h2">Manuscripts in preparation</h2>
-    <ol class="ac-pubs">
-      {{- range $d.publications }}
-      <li>{{ .authors | safeHTML }} {{ .title }} <em>{{ .status }}</em> <a href="{{ "/research/capg/" | relURL }}">Project page ›</a></li>
-      {{- end }}
-    </ol>
+<div class="wrap">
+  <div class="page-header">
+    <div class="page-eyebrow"><span class="l-en">Manuscripts &amp; Software</span><span class="l-zh">手稿与开源软件</span></div>
+    <h1 class="page-title"><span class="l-en">Research Outputs</span><span class="l-zh">研究成果与开源产出</span></h1>
+    <p class="page-lead">
+      <span class="l-en">Separating works in preparation from public code repositories.</span>
+      <span class="l-zh">严格区分撰写中的研究手稿与已公开的软件代码仓库。</span>
+    </p>
   </div>
-</section>
+
+  <section style="padding-top: 24px;">
+    <div class="outputs-box">
+      <div class="output-line">
+        <span class="l-en"><span class="pill-tag">Manuscript in Prep</span> <strong>Communication-aware potential guidance for multi-robot search under communication delay.</strong> WQF7023 Master's Research Project, Universiti Malaya (author order and target venue to be finalized with supervisor). <a href="{{ "/research/capg/" | relURL }}">Project page &rsaquo;</a></span>
+        <span class="l-zh"><span class="pill-tag">手稿撰写中</span> <strong>Communication-aware potential guidance for multi-robot search under communication delay.</strong> 马来亚大学 WQF7023 硕士研究项目（作者顺位与投稿目标将与导师最终确定）。<a href="{{ "/research/capg/" | relURL }}">项目页 &rsaquo;</a></span>
+      </div>
+      <div class="output-line">
+        <span class="l-en"><span class="pill-tag team">Open-Source</span> <strong>ATAW Chat</strong> — C++/Qt 6 client-server messaging platform with custom TCP/JSON protocol (40+ message types). <a href="https://github.com/heluxi/Chat" target="_blank" rel="noopener noreferrer">GitHub &nearr;</a></span>
+        <span class="l-zh"><span class="pill-tag team">开源代码</span> <strong>ATAW Chat</strong> — 基于 C++/Qt 6 与自定义 TCP/JSON 协议（40+ 消息类型）的分布式即时通讯平台。<a href="https://github.com/heluxi/Chat" target="_blank" rel="noopener noreferrer">GitHub &nearr;</a></span>
+      </div>
+      <div class="output-line">
+        <span class="l-en"><span class="pill-tag team">Open-Source</span> <strong>Linux C++ Webserver &amp; POSIX Thread Pool</strong> — Multithreaded HTTP connection handling in C/C++. <a href="https://github.com/heluxi/Webserver" target="_blank" rel="noopener noreferrer">GitHub &nearr;</a></span>
+        <span class="l-zh"><span class="pill-tag team">开源代码</span> <strong>Linux C++ Webserver &amp; POSIX 线程池</strong> — C/C++ 多线程并发网络与 HTTP 连接处理。<a href="https://github.com/heluxi/Webserver" target="_blank" rel="noopener noreferrer">GitHub &nearr;</a></span>
+      </div>
+    </div>
+  </section>
+</div>
 {{- end -}}

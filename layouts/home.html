@@ -1,82 +1,453 @@
 {{- define "main" -}}
-{{- $d := hugo.Data.site -}}
+<div class="wrap" id="top">
+  <!-- Hero -->
+  <div class="hero">
+    <div class="hero-grid">
+      <div class="portrait-col">
+        <img src="{{ site.Params.avatar | relURL }}" alt="Portrait of Luxi He" class="portrait-circle">
+        <div class="icon-bar">
+          <a class="icon-link" href="mailto:{{ site.Params.email }}">
+            <span class="l-en">Email</span><span class="l-zh">邮箱</span>
+          </a>
+          <a class="icon-link" href="{{ site.Params.github }}" target="_blank" rel="noopener noreferrer">GitHub</a>
+          <a class="icon-link" href="{{ "/cv/" | relURL }}">
+            <span class="l-en">CV</span><span class="l-zh">简历</span>
+          </a>
+        </div>
+      </div>
 
-<section class="section surface-light ac-hero">
-  <div class="container">
-    <div class="ac-hero-grid">
-      <img class="ac-photo" src="{{ site.Params.avatar | relURL }}" alt="{{ $d.identity.photoAlt }}" width="220" height="283">
       <div>
-        <h1 class="ac-name">{{ $d.identity.name }}</h1>
-        <p class="ac-role">{{ $d.identity.role }}<br>{{ $d.identity.advisor }} · {{ $d.identity.location }}</p>
-        <p class="ac-linkrow">
-          <a href="mailto:{{ site.Params.email }}">Email</a><span aria-hidden="true"> / </span>
-          <a href="{{ site.Params.github }}" target="_blank" rel="noopener noreferrer">GitHub</a><span aria-hidden="true"> / </span>
-          <a href="{{ "/cv/" | relURL }}">CV</a>
+        <h1 class="hero-title">
+          <span class="l-en">Luxi He</span>
+          <span class="l-zh">Luxi He · 何露希</span>
+        </h1>
+        <p class="tagline">
+          <span class="l-en">Toward resilient autonomous robots under uncertain, delayed, and partial information</span>
+          <span class="l-zh">探索不确定、延迟与非完整信息环境下的稳健自主机器人系统</span>
         </p>
-        <p class="ac-seeking">{{ $d.seeking }}</p>
+
+        <div class="meta-table">
+          <div class="meta-k"><span class="l-en">Focus</span><span class="l-zh">长期方向</span></div>
+          <div class="meta-v">
+            <span class="l-en"><strong>Embodied AI &amp; Autonomous Robotics</strong> — Robot learning, autonomous decision-making, and multi-robot coordination.</span>
+            <span class="l-zh"><strong>具身智能与自主机器人（Embodied AI &amp; Autonomous Robotics）</strong> — 机器人学习、自主决策与多机器人协同。</span>
+          </div>
+
+          <div class="meta-k"><span class="l-en">Now</span><span class="l-zh">当前阶段</span></div>
+          <div class="meta-v">
+            <span class="l-en">Master of Artificial Intelligence, <a href="https://fsktm.um.edu.my/" target="_blank" rel="noopener noreferrer">Universiti Malaya</a> (first-semester CGPA <strong>3.96/4.00</strong>) &middot; Advised by <strong>Dr Zati Hakim Azizul Hasan</strong>.</span>
+            <span class="l-zh"><a href="https://fsktm.um.edu.my/" target="_blank" rel="noopener noreferrer">马来亚大学（Universiti Malaya）</a>人工智能硕士在读（第一学期 CGPA <strong>3.96/4.00</strong>）&middot; 导师：<strong>Dr Zati Hakim Azizul Hasan</strong>。</span>
+          </div>
+
+          <div class="meta-k"><span class="l-en">Previously</span><span class="l-zh">过往背景</span></div>
+          <div class="meta-v">
+            <span class="l-en">Power System Software Engineer on the <strong>DJET</strong> simulation platform (System Hybrid Simulation Team, <strong>Tsinghua Sichuan Energy Internet Research Institute</strong>) &middot; B.Eng. Software Engineering, Chongqing Normal University (Average 85.81/100, Outstanding Graduate 2024).</span>
+            <span class="l-zh">曾任电力系统软件开发工程师，参与<strong>清华大学四川能源互联网研究院系统混合仿真研究所 DJET 平台</strong>研发 &middot; 重庆师范大学软件工程工学学士（均分 85.81/100，2024 届优秀毕业生）。</span>
+          </div>
+
+          <div class="meta-k"><span class="l-en">Seeking</span><span class="l-zh">博士申请</span></div>
+          <div class="meta-v">
+            <span class="l-en"><span class="seeking-pill">2028 Funded PhD</span> Seeking a fully funded PhD position in Robotics, Embodied AI, or Autonomous Systems.</span>
+            <span class="l-zh"><span class="seeking-pill">2028 全奖博士</span> 正在申请 2028 年入学的机器人、具身智能或自主系统全额奖学金 PhD。</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Research Positioning & Visual Highlights -->
+  <section id="research">
+    <div class="sec-head">
+      <h2 class="sec-title">
+        <span class="l-en">Research Interests &amp; Highlights</span>
+        <span class="l-zh">研究兴趣与核心亮点</span>
+      </h2>
+      <a href="{{ "/research/" | relURL }}" style="font-size:13.8px; font-weight:600;">
+        <span class="l-en">Full research statement &rsaquo;</span>
+        <span class="l-zh">完整研究陈述 &rsaquo;</span>
+      </a>
+    </div>
+
+    <div class="axes-grid">
+      <div class="axis-card">
+        <div class="axis-kicker"><span class="l-en">01 · Long-Term Direction</span><span class="l-zh">01 · 长期研究方向</span></div>
+        <h3><span class="l-en">Embodied AI &amp; Robot Learning</span><span class="l-zh">具身智能与机器人学习</span></h3>
+        <p>
+          <span class="l-en">Learning from demonstrations and environmental interaction, adaptive learning, and skill generalisation on physical and simulated robots.</span>
+          <span class="l-zh">关注示教学习、环境交互中的自适应学习以及技能在仿真与实体机器人上的泛化迁移。</span>
+        </p>
+      </div>
+      <div class="axis-card">
+        <div class="axis-kicker"><span class="l-en">02 · Active Research</span><span class="l-zh">02 · 当前研究重点</span></div>
+        <h3><span class="l-en">Autonomous Agents &amp; Decision-Making</span><span class="l-zh">自主智能体与决策规划</span></h3>
+        <p>
+          <span class="l-en">Multi-robot coordination under delayed or incomplete information, heuristic search, reinforcement learning, and planning.</span>
+          <span class="l-zh">研究延迟、丢包与非完整信息下的多机器人协同搜索、启发式搜索、强化学习与自主规划。</span>
+        </p>
+      </div>
+      <div class="axis-card">
+        <div class="axis-kicker"><span class="l-en">03 · Engineering Base</span><span class="l-zh">03 · 核心工程底座</span></div>
+        <h3><span class="l-en">Computational Foundations</span><span class="l-zh">智能系统计算基础</span></h3>
+        <p>
+          <span class="l-en">Efficient numerical algorithms, CUDA GPU-accelerated simulation, reproducible evaluation protocols, and distributed networked systems.</span>
+          <span class="l-zh">高效数值算法、CUDA GPU 并行物理/系统仿真、冻结协议可复现评估管线及分布式网络系统。</span>
+        </p>
       </div>
     </div>
 
-    <div class="ac-section">
-      <h2 class="ac-h2">About</h2>
-      {{- range $d.about }}<p>{{ . }}</p>{{ end }}
+    <div class="highlights-grid">
+      <a class="hl-card" href="#capg-entry">
+        <div class="hl-thumb"><img src="{{ "images/capg-problem.svg" | relURL }}" alt="CAPG multi-robot diagram"></div>
+        <div class="hl-body">
+          <div class="hl-kicker"><span class="l-en">Master's Research · Plan</span><span class="l-zh">硕士核心研究 · 规划与协同</span></div>
+          <p>
+            <span class="l-en"><strong>CAPG-PDML-PSO</strong> — Two-layer receiver-side corrections for delayed multi-robot search without changing communication schedules.</span>
+            <span class="l-zh"><strong>CAPG-PDML-PSO</strong> — 面向通信延迟下的多机器人协同搜索，提出不改通信报文与发送节拍的双层接收端修正方法。</span>
+          </p>
+        </div>
+      </a>
+      <a class="hl-card" href="#juno2-entry">
+        <div class="hl-thumb"><img src="{{ "images/juno2-robot.svg" | relURL }}" alt="Juno2 bidirectional ROS pipeline"></div>
+        <div class="hl-body">
+          <div class="hl-kicker"><span class="l-en">Physical Robot · Sense &amp; Interact</span><span class="l-zh">实体机器人 · 感知与交互</span></div>
+          <p>
+            <span class="l-en"><strong>Juno2 Sign Language Robot</strong> — 5-node bidirectional ROS Noetic system (3D CNN sign-to-speech + Malay speech-to-text HUD) on a physical service robot.</span>
+            <span class="l-zh"><strong>Juno2 手语交互服务机器人</strong> — 在实体服务机器人上部署 5 节点双向 ROS Noetic 交互系统（3D CNN 手语转语音 + 马来语语音转文字屏显）。</span>
+          </p>
+        </div>
+      </a>
+      <a class="hl-card" href="#djet-entry">
+        <div class="hl-thumb"><img src="{{ "images/gpu-solver.svg" | relURL }}" alt="DJET CUDA solver schematic"></div>
+        <div class="hl-body">
+          <div class="hl-kicker"><span class="l-en">Industry R&amp;D · Simulation</span><span class="l-zh">工业研发 · 高性能仿真</span></div>
+          <p>
+            <span class="l-en"><strong>DJET CUDA Solver Kernels</strong> — GPU-accelerated matrix operators for large-scale electromagnetic transient simulation.</span>
+            <span class="l-zh"><strong>DJET 求解器 CUDA 加速</strong> — 针对大规模民用电磁暂态仿真核心矩阵计算设计并优化 GPU 并行算子。</span>
+          </p>
+        </div>
+      </a>
+    </div>
+  </section>
+
+  <!-- Flagship Selected Research & Systems -->
+  <section id="selected" style="padding-top: 8px;">
+    <div class="sec-head">
+      <h2 class="sec-title">
+        <span class="l-en">Selected Research &amp; Systems</span>
+        <span class="l-zh">代表研究与系统工程</span>
+      </h2>
+      <a href="{{ "/projects/" | relURL }}" style="font-size:13.8px; font-weight:600;">
+        <span class="l-en">All projects &rsaquo;</span>
+        <span class="l-zh">全部项目 &rsaquo;</span>
+      </a>
     </div>
 
-    <div class="ac-section">
-      <h2 class="ac-h2">Research interests</h2>
-      <p class="ac-question">{{ $d.interests.question }}</p>
-      <ul class="ac-interests">
-        {{- range $d.interests.items }}
-        <li><strong>{{ .title }}</strong> — {{ .text }}</li>
-        {{- end }}
+    <div class="paper-list">
+      <!-- 1. CAPG -->
+      <article class="paper-row warm-featured" id="capg-entry">
+        <div class="paper-thumb" data-zoom-src="{{ "images/capg-problem.svg" | relURL }}" data-zoom-title="CAPG: Communication-Aware Multi-Robot Search">
+          <img src="{{ "images/capg-problem.svg" | relURL }}" alt="CAPG problem diagram">
+          <span class="zoom-hint"><span class="l-en">Zoom</span><span class="l-zh">放大</span></span>
+        </div>
+        <div>
+          <div class="paper-title">
+            <span class="l-en">Communication-Aware Potential Guidance (CAPG) for Cooperative Multi-Robot Search</span>
+            <span class="l-zh">面向通信延迟下多机器人协同搜索的通信感知势能引导方法（CAPG）</span>
+          </div>
+          <div class="paper-meta">
+            <span class="l-en"><span class="pill-tag">In Progress</span> WQF7023 AI Research Project, Universiti Malaya &middot; Advised by Dr Zati Hakim Azizul Hasan &middot; Sep 2026 – present</span>
+            <span class="l-zh"><span class="pill-tag">进行中</span> 马来亚大学 WQF7023 人工智能研究项目 &middot; 导师：Dr Zati Hakim Azizul Hasan &middot; 2026.09 – 至今</span>
+          </div>
+          <p class="paper-desc">
+            <span class="l-en">Diagnosed how communication delay and packet loss distort self-ranking and guide selection in receiver-local PDML-PSO. Designed a two-layer receiver-side correction framework (information-state layer + role-search layer) that leaves message contents, transmission schedules, and topology unchanged, evaluated across six frozen-protocol prospective studies with SHA-256 replay manifests.</span>
+            <span class="l-zh">系统诊断了通信延迟与丢包如何在接收端局部 PDML-PSO 中扭曲角色自排序与引导点选择；设计了两层接收端修正架构（信息状态层 + 角色搜索层），在不改变消息内容、发送频率与网络拓扑的前提下完成局部纠偏，并在六项冻结协议的前瞻性仿真研究中通过 SHA-256 校验与重放完成验证。</span>
+          </p>
+          <div class="role-note">
+            <span class="l-en"><strong>My role:</strong> Led problem formulation, receiver-side CAPG design, theoretical analysis, and evaluation criteria for the six frozen-protocol studies. <em>Quantitative results will be released upon supervisor clearance; manuscript in preparation.</em></span>
+            <span class="l-zh"><strong>个人贡献：</strong>主导问题定义、接收端 CAPG 算法设计、理论分析以及六项冻结协议仿真研究的评估准则制定。<em>定量提升结果将在导师审核放行后公开；手稿撰写中。</em></span>
+          </div>
+          <div class="paper-links">
+            <a href="{{ "/research/capg/" | relURL }}"><span class="l-en">project page</span><span class="l-zh">项目专题页</span></a>
+            <span class="slash">/</span>
+            <button type="button" id="toggleArchBtn" aria-expanded="false">
+              <span class="l-en">toggle 2-layer architecture &darr;</span>
+              <span class="l-zh">展开/收起两层架构图 &darr;</span>
+            </button>
+            <span class="slash">/</span>
+            <span><span class="l-en">code (private until publication)</span><span class="l-zh">代码仓库（发表前暂私有）</span></span>
+          </div>
+          <div class="arch-drawer" id="archDrawer">
+            <img src="{{ "images/capg-layers.svg" | relURL }}" alt="CAPG two-layer architecture" data-zoom-src="{{ "images/capg-layers.svg" | relURL }}" data-zoom-title="CAPG Two-Layer Architecture (Figure 2)">
+            <div class="arch-caption">
+              <span class="l-en">Figure 2. Information-state corrections act only on stale/missing reports (provably inactive under ideal communication); role-search corrections refine Potential and Elite motion.</span>
+              <span class="l-zh">图 2. CAPG 双层结构：信息状态层仅在报告过时或缺失时激活（理想通信下可证明零干预）；角色搜索层改进 Potential 与 Elite 角色的局部搜索运动。</span>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- 2. Juno2 -->
+      <article class="paper-row" id="juno2-entry">
+        <div class="paper-thumb" data-zoom-src="{{ "images/juno2-robot.svg" | relURL }}" data-zoom-title="Juno2 Bidirectional ROS Noetic HRI Pipeline">
+          <img src="{{ "images/juno2-robot.svg" | relURL }}" alt="Juno2 ROS Noetic 5-node bidirectional pipeline">
+          <span class="zoom-hint"><span class="l-en">Zoom</span><span class="l-zh">放大</span></span>
+        </div>
+        <div>
+          <div class="paper-title">
+            <span class="l-en">Bidirectional Malaysian Sign Language HRI System on a Service Robot (Juno2, ROS Noetic)</span>
+            <span class="l-zh">基于 Juno2 实体服务机器人的双向马来西亚手语人机交互系统（ROS Noetic）</span>
+          </div>
+          <div class="paper-meta">
+            <span class="l-en"><span class="pill-tag team">Team Project</span> WQF7010 Robotics and Automation, Universiti Malaya &middot; Apr – Jun 2026</span>
+            <span class="l-zh"><span class="pill-tag team">团队项目</span> 马来亚大学 WQF7010 机器人与自动化 &middot; 2026.04 – 2026.06</span>
+          </div>
+          <p class="paper-desc">
+            <span class="l-en">Deployed an integrated 5-node ROS Noetic package (<code>sign_language</code>) on a physical Jupiter Robot Juno2 (Ubuntu 20.04) for bidirectional communication across seven Malaysian Sign Language words. Forward loop: <code>/usb_cam</code> &rarr; <code>/msl_detector</code> (MediaPipe 21 landmarks, 3-block Conv3D model, 8-frame majority voting) &rarr; <code>/msl_sound</code> (12-frame debounce + 2.0 s cooldown playing Malay .wav / Festival TTS). Reverse loop: <code>/msl_voice_to_text</code> (ms-MY speech / optional Vosk offline engine) overlays spoken replies onto the robot's live HUD.</span>
+            <span class="l-zh">在实体 Jupiter Robot Juno2 服务机器人（Ubuntu 20.04 / ROS Noetic）上部署完整的 5 节点双向交互 ROS 包（<code>sign_language</code>），覆盖 7 个马来西亚手语高频词。正向链路：<code>/usb_cam</code> &rarr; <code>/msl_detector</code>（MediaPipe 21 关键点 + 3 层 Conv3D 分类 + 8 帧众数平滑）&rarr; <code>/msl_sound</code>（12 帧连续确认 + 2.0 秒防抖冷却，播放马来语 .wav 或 Festival TTS）。反向链路：<code>/msl_voice_to_text</code>（马来语语音识别 / 支持 Vosk 离线模式）将语音回复叠加显示至机器人实时界面。</span>
+          </p>
+          <div class="role-note">
+            <span class="l-en"><strong>My role:</strong> Built the landmark-sequence augmentation pipeline (10-frame rotation, scale, and translation variations from still images), trained and exported the TF 2.13-compatible 3D CNN model (<code>msl_3dcnn.h5</code>), conducted on-robot debugging and testing on Juno2, and authored the problem analysis and ROS architecture design sections.</span>
+            <span class="l-zh"><strong>个人贡献：</strong>构建基于静态手部图像的关键点 10 帧时序增强流程（旋转/缩放/平移微扰）、训练并导出适配 Ubuntu/ROS 环境的 TF 2.13 3D CNN 模型（<code>msl_3dcnn.h5</code>）、参与 Juno2 实体机器人上机调试与实测，并撰写报告的问题分析与 ROS 架构设计部分。</span>
+          </div>
+          <div class="paper-links">
+            <a href="{{ "/projects/#juno2" | relURL }}"><span class="l-en">project details</span><span class="l-zh">项目详情</span></a>
+          </div>
+        </div>
+      </article>
+
+      <!-- 3. DJET -->
+      <article class="paper-row" id="djet-entry">
+        <div class="paper-thumb" data-zoom-src="{{ "images/gpu-solver.svg" | relURL }}" data-zoom-title="DJET GPU Acceleration Schematic">
+          <img src="{{ "images/gpu-solver.svg" | relURL }}" alt="DJET CUDA solver schematic">
+          <span class="zoom-hint"><span class="l-en">Zoom</span><span class="l-zh">放大</span></span>
+        </div>
+        <div>
+          <div class="paper-title">
+            <span class="l-en">GPU-Accelerated Numerical Solver Kernels for EMT Simulation (DJET)</span>
+            <span class="l-zh">大规模电力系统电磁暂态仿真平台（DJET）GPU 求解器加速</span>
+          </div>
+          <div class="paper-meta">
+            <span class="l-en"><span class="pill-tag">Industry R&amp;D</span> System Hybrid Simulation Team, Tsinghua Sichuan Energy Internet Research Institute &middot; Chengdu &middot; Jul 2024 – Mar 2025</span>
+            <span class="l-zh"><span class="pill-tag">工业研发</span> 清华大学四川能源互联网研究院系统混合仿真团队 &middot; 成都 &middot; 2024.07 – 2025.03</span>
+          </div>
+          <p class="paper-desc">
+            <span class="l-en">Core development on DJET, a large-scale civil electromagnetic transient (EMT) and hybrid power-grid simulation platform developed by the System Hybrid Simulation team at the Tsinghua Sichuan Energy Internet Research Institute (employed via affiliated engineering company Chengdu Mite Intelligent Electric Power Technology Co., Ltd.).</span>
+            <span class="l-zh">参与大规模民用电力系统电磁暂态（EMT）与混合仿真平台 DJET 的核心研发。该平台由清华大学四川能源互联网研究院系统混合仿真团队研发（劳动关系归属其关联工程公司：成都迈特智能电力科技有限公司）。</span>
+          </p>
+          <div class="role-note">
+            <span class="l-en"><strong>My role:</strong> Designed and implemented CUDA operators for large matrix computations in the solver core (coalesced memory access and thread/block scheduling), refactored numerical routines per time step, and verified accuracy and boundary conditions with the algorithm team.</span>
+            <span class="l-zh"><strong>个人贡献：</strong>负责求解器核心大规模矩阵运算的 CUDA 算子设计与实现（合并访存与线程块调度优化），重构单步长算术/逻辑数值例程，并与算法及仿真团队联合完成精度核对与边界条件回归验证。</span>
+          </div>
+          <div class="paper-links">
+            <a href="{{ "/projects/#djet" | relURL }}"><span class="l-en">technical summary</span><span class="l-zh">技术摘要</span></a>
+            <span class="slash">/</span>
+            <span><span class="l-en">proprietary civil platform (schematic only)</span><span class="l-zh">民用专有工程平台（仅展示原理示意）</span></span>
+          </div>
+        </div>
+      </article>
+
+      <!-- 4. Game AI -->
+      <article class="paper-row" id="game-entry">
+        <div class="paper-thumb" data-zoom-src="{{ "images/game-search.svg" | relURL }}" data-zoom-title="Search-Based Game-Playing Agents">
+          <img src="{{ "images/game-search.svg" | relURL }}" alt="Minimax and MCTS diagram">
+          <span class="zoom-hint"><span class="l-en">Zoom</span><span class="l-zh">放大</span></span>
+        </div>
+        <div>
+          <div class="paper-title">
+            <span class="l-en">Search-Based Game-Playing Agents (Connect Five/Six, Mahjong, Dou Dizhu)</span>
+            <span class="l-zh">基于博弈树搜索与 MCTS 的计算机博弈智能体（五子棋/六子棋/麻将/斗地主）</span>
+          </div>
+          <div class="paper-meta">
+            <span class="l-en"><span class="pill-tag team">Team Awards</span> Computer Games Research Group, Chongqing Normal University &middot; Oct 2021 – Jun 2024</span>
+            <span class="l-zh"><span class="pill-tag team">国家级团队奖</span> 重庆师范大学计算机博弈研究组 &middot; 2021.10 – 2024.06</span>
+          </div>
+          <p class="paper-desc">
+            <span class="l-en">Developed competitive search agents for deterministic board games and imperfect-information card/tile games. Teams won two National First Prizes (Connect Five, Connect Six, 2023) and two National Second Prizes (Mahjong, 2022 &amp; 2023) at the CAAI China Computer Games Championship.</span>
+            <span class="l-zh">面向完全信息棋类与非完全信息牌类开发竞赛级博弈智能体，随团队在 CAAI 中国计算机博弈锦标赛中获得两项全国一等奖（2023 五子棋、六子棋）与两项全国二等奖（2022、2023 麻将）。</span>
+          </p>
+          <div class="role-note">
+            <span class="l-en"><strong>My role:</strong> Implemented minimax with alpha-beta pruning, Monte Carlo tree search (MCTS), position and hand evaluation functions, and iterative strategy tuning in practice matches.</span>
+            <span class="l-zh"><strong>个人贡献：</strong>实现极小极大（Minimax）与 Alpha-Beta 剪枝、蒙特卡洛树搜索（MCTS）、局面与手牌评估函数，并在实战对弈中持续迭代策略。</span>
+          </div>
+          <div class="paper-links">
+            <a href="{{ "/projects/#gameai" | relURL }}"><span class="l-en">project details</span><span class="l-zh">项目详情</span></a>
+          </div>
+        </div>
+      </article>
+
+      <!-- 5. LAN Messaging -->
+      <article class="paper-row" id="chat-entry">
+        <div class="paper-thumb" data-zoom-src="{{ "images/chat-arch.svg" | relURL }}" data-zoom-title="C++/Qt 6 Client-Server TCP/JSON Protocol Architecture">
+          <img src="{{ "images/chat-arch.svg" | relURL }}" alt="C++/Qt 6 messaging architecture">
+          <span class="zoom-hint"><span class="l-en">Zoom</span><span class="l-zh">放大</span></span>
+        </div>
+        <div>
+          <div class="paper-title">
+            <span class="l-en">LAN Messaging System &amp; Custom TCP/JSON Application-Layer Protocol</span>
+            <span class="l-zh">C++/Qt 6 局域网即时通讯系统与自定义 TCP/JSON 应用层协议</span>
+          </div>
+          <div class="paper-meta">
+            <span class="l-en"><span class="pill-tag">Open-Source</span> B.Eng. Undergraduate Thesis (Sole Developer), Chongqing Normal University &middot; Mar 2023 – Apr 2024</span>
+            <span class="l-zh"><span class="pill-tag">开源代码</span> 重庆师范大学本科毕业设计（独立开发）&middot; 2023.03 – 2024.04</span>
+          </div>
+          <p class="paper-desc">
+            <span class="l-en">Designed, built, and tested a C++/Qt 6 client-server networked communication system supporting authentication, presence, 1-to-1 and group messaging, offline delivery replay, delivery receipts, binary file transfer, and dual-side SQLite persistence.</span>
+            <span class="l-zh">独立设计、开发并测试 C++/Qt 6 客户端-服务器网络通讯平台，支持鉴权、在线状态、单聊与群聊、离线消息重放、送达回执、二进制文件传输以及双端 SQLite 持久化存储。</span>
+          </p>
+          <div class="role-note">
+            <span class="l-en"><strong>My role:</strong> Sole developer — defined over 40 JSON message types over TCP, implemented concurrent server routing, offline queues, SQLite persistence, and desktop client.</span>
+            <span class="l-zh"><strong>个人贡献：</strong>独立完成全部研发——在 TCP 之上定义 40 余种 JSON 消息类型，实现并发服务端路由、离线队列、SQLite 存储层与桌面客户端。</span>
+          </div>
+          <div class="paper-links">
+            <a href="https://github.com/heluxi/Chat" target="_blank" rel="noopener noreferrer"><span class="l-en">github code &nearr;</span><span class="l-zh">GitHub 源码 &nearr;</span></a>
+          </div>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- Curated M.AI Technical Projects -->
+  <section id="coursework" style="padding-top: 8px;">
+    <div class="sec-head">
+      <h2 class="sec-title">
+        <span class="l-en">Selected AI &amp; Systems Coursework</span>
+        <span class="l-zh">精选人工智能与系统课程项目</span>
+      </h2>
+      <span class="sec-note">
+        <span class="l-en">Curated M.AI technical projects demonstrating tool-use safety, explanation auditing, and algorithmic implementation</span>
+        <span class="l-zh">聚焦安全可控的工具调用智能体、可信解释审计与独立算法实现</span>
+      </span>
+    </div>
+
+    <div class="sub-projects">
+      <article class="sub-card">
+        <div class="hl-thumb" data-zoom-src="{{ "images/paperlens-agent.svg" | relURL }}" data-zoom-title="PaperLens: Code-Enforced Guardrail LLM Agent">
+          <img src="{{ "images/paperlens-agent.svg" | relURL }}" alt="PaperLens LLM Agent schematic">
+        </div>
+        <div class="sub-card-body">
+          <h3>
+            <span class="l-en">PaperLens: Tool-Using LLM Agent for Robotics Literature</span>
+            <span class="l-zh">PaperLens：面向机器人文献的带安全约束 LLM 工具智能体</span>
+          </h3>
+          <div class="meta">
+            <span class="l-en">WQF7002 AI Techniques (Individual) &middot; Oct – Nov 2026</span>
+            <span class="l-zh">WQF7002 人工智能技术（个人项目）&middot; 2026.10 – 2026.11</span>
+          </div>
+          <p>
+            <span class="l-en">Built a robotics-literature QA agent using a Hugging Face LLM for tool selection with <strong>Python-enforced argument validation and safety guardrails</strong> (rather than prompt-only constraints). Tested across normal, out-of-scope, prompt-injection, and unsafe-action cases with a Gradio UI exposing full tool traces.</span>
+            <span class="l-zh">基于 Hugging Face LLM 构建机器人文献问答智能体，采用 <strong>Python 代码级参数校验与安全 Guardrail</strong>（而非仅依赖 Prompt 约束），针对常规、越界、提示词注入与不安全操作四类场景开展系统测试，并通过 Gradio 界面完整呈现工具调用轨迹。</span>
+          </p>
+        </div>
+      </article>
+
+      <article class="sub-card">
+        <div class="hl-thumb" data-zoom-src="{{ "images/xai-sanity.svg" | relURL }}" data-zoom-title="Explainable &amp; Trustworthy AI Sanity-Check Pipeline">
+          <img src="{{ "images/xai-sanity.svg" | relURL }}" alt="XAI sanity-check schematic">
+        </div>
+        <div class="sub-card-body">
+          <h3>
+            <span class="l-en">Verifying Saliency &amp; Post-Hoc Explanations (MRI &amp; Chest X-Ray)</span>
+            <span class="l-zh">医学影像可解释性与忠实度审计（脑肿瘤 MRI 与肺炎胸片）</span>
+          </h3>
+          <div class="meta">
+            <span class="l-en">WQF7009 Explainable AI (Individual) &middot; Oct – Dec 2026</span>
+            <span class="l-zh">WQF7009 可解释人工智能（个人项目）&middot; 2026.10 – 2026.12</span>
+          </div>
+          <p>
+            <span class="l-en">Audited explanation faithfulness rather than plotting heatmaps alone: compared LRP vs Grad-CAM on a VGG16 brain-tumor MRI classifier with <strong>deletion/insertion curves and model-randomization sanity checks</strong>; evaluated three PyTorch CNNs on 584 held-out chest radiographs and measured <strong>LIME region stability across three seeds</strong> (plus leakage-free SHAP for stroke risk).</span>
+            <span class="l-zh">不止停留在画热力图，而是系统检验解释是否可信：在脑肿瘤 MRI VGG16 上对比 LRP 与 Grad-CAM 并执行 <strong>Deletion/Insertion 曲线与模型随机化检验</strong>；在 584 张留出胸片上评估 3 种 PyTorch 分类器并量化 <strong>LIME 跨三种随机种子的区域稳定性</strong>（另含折内防泄露的中风风险 SHAP 解释）。</span>
+          </p>
+        </div>
+      </article>
+    </div>
+
+    <div class="compact-strip">
+      <div>
+        <span class="l-en"><strong>Searching for a Moving Target</strong> <em>(WQF7003 Intelligent Computation, Pair Project, May 2026)</em> — Modified binary search tracking an upper bound on an unknown target step (1–200) so the moving target cannot escape the search interval; implemented the client by hand without AI coding assistants.</span>
+        <span class="l-zh"><strong>移动目标搜索算法（Searching for a Moving Target）</strong><em>（WQF7003 智能计算，两人组，2026.05）</em> — 针对未知步长（1–200）的移动数字目标设计改进二分搜索并追踪步长上界以防止目标逃逸；在禁用 AI 辅助编程条件下独立手写完成客户端实现。</span>
+      </div>
+      <div>
+        <span class="l-en"><strong>Other Open-Source Systems Code (2023)</strong> — Lightweight multithreaded Linux C++ HTTP server with POSIX thread pool and concurrent TCP handling: <a href="https://github.com/heluxi/Webserver" target="_blank" rel="noopener noreferrer">github.com/heluxi/Webserver &nearr;</a></span>
+        <span class="l-zh"><strong>其他开源系统代码（2023）</strong> — 基于 Linux Socket 与 POSIX 线程池的轻量级多线程 C++ HTTP 服务器：<a href="https://github.com/heluxi/Webserver" target="_blank" rel="noopener noreferrer">github.com/heluxi/Webserver &nearr;</a></span>
+      </div>
+    </div>
+  </section>
+
+  <!-- Research Outputs -->
+  <section id="outputs" style="padding-top: 8px;">
+    <div class="sec-head">
+      <h2 class="sec-title">
+        <span class="l-en">Research Outputs</span>
+        <span class="l-zh">研究成果与开源产出</span>
+      </h2>
+      <span class="sec-note">
+        <span class="l-en">Separating works in preparation from public software repositories</span>
+        <span class="l-zh">严格区分撰写中的研究手稿与已公开的软件代码仓库</span>
+      </span>
+    </div>
+    <div class="outputs-box">
+      <div class="output-line">
+        <span class="l-en"><span class="pill-tag">Manuscript in Prep</span> <strong>Communication-aware potential guidance for multi-robot search under communication delay.</strong> WQF7023 Master's Research Project, Universiti Malaya (author order and target venue to be finalized with supervisor). <a href="{{ "/research/capg/" | relURL }}">Project page &rsaquo;</a></span>
+        <span class="l-zh"><span class="pill-tag">手稿撰写中</span> <strong>Communication-aware potential guidance for multi-robot search under communication delay.</strong> 马来亚大学 WQF7023 硕士研究项目（作者顺位与投稿目标将与导师最终确定）。<a href="{{ "/research/capg/" | relURL }}">项目页 &rsaquo;</a></span>
+      </div>
+      <div class="output-line">
+        <span class="l-en"><span class="pill-tag team">Open-Source</span> <strong>ATAW Chat</strong> — C++/Qt 6 client-server messaging platform with custom TCP/JSON protocol (40+ message types). <a href="https://github.com/heluxi/Chat" target="_blank" rel="noopener noreferrer">GitHub &nearr;</a></span>
+        <span class="l-zh"><span class="pill-tag team">开源代码</span> <strong>ATAW Chat</strong> — 基于 C++/Qt 6 与自定义 TCP/JSON 协议（40+ 消息类型）的分布式即时通讯平台。<a href="https://github.com/heluxi/Chat" target="_blank" rel="noopener noreferrer">GitHub &nearr;</a></span>
+      </div>
+      <div class="output-line">
+        <span class="l-en"><span class="pill-tag team">Open-Source</span> <strong>Linux C++ Webserver &amp; POSIX Thread Pool</strong> — Multithreaded HTTP connection handling in C/C++. <a href="https://github.com/heluxi/Webserver" target="_blank" rel="noopener noreferrer">GitHub &nearr;</a></span>
+        <span class="l-zh"><span class="pill-tag team">开源代码</span> <strong>Linux C++ Webserver &amp; POSIX 线程池</strong> — C/C++ 多线程并发网络与 HTTP 连接处理。<a href="https://github.com/heluxi/Webserver" target="_blank" rel="noopener noreferrer">GitHub &nearr;</a></span>
+      </div>
+    </div>
+  </section>
+
+  <!-- Background Tabs -->
+  <section id="background" style="padding-top: 8px;">
+    <div class="tabs" role="tablist">
+      <button class="tab-btn active" type="button" data-tab="news"><span class="l-en">News</span><span class="l-zh">最新动态</span></button>
+      <button class="tab-btn" type="button" data-tab="edu"><span class="l-en">Education</span><span class="l-zh">教育背景</span></button>
+      <button class="tab-btn" type="button" data-tab="awards"><span class="l-en">Honours &amp; Awards</span><span class="l-zh">荣誉与奖项</span></button>
+    </div>
+
+    <div class="tab-panel active" id="tab-news">
+      <ul class="timeline">
+        <li><span class="t-date">Dec 2026</span><span><span class="l-en">Completed P1 research proposal and six frozen-protocol simulation studies for CAPG (WQF7023).</span><span class="l-zh">完成硕士研究项目 CAPG（WQF7023）P1 开题报告与六项冻结协议前瞻性仿真研究。</span></span></li>
+        <li><span class="t-date">Jun 2026</span><span><span class="l-en">Deployed bidirectional 5-node ROS Noetic Malaysian Sign Language HRI system (3D CNN + MediaPipe + voice feedback) on Juno2 with WQF7010 team.</span><span class="l-zh">与 WQF7010 小组在实体 Juno2 服务机器人上完成 5 节点双向 ROS Noetic 马来西亚手语交互系统部署与调试。</span></span></li>
+        <li><span class="t-date">Mar 2026</span><span><span class="l-en">Started Master of Artificial Intelligence at Universiti Malaya (first-semester CGPA 3.96/4.00).</span><span class="l-zh">进入马来亚大学攻读人工智能硕士（第一学期 CGPA 3.96/4.00）。</span></span></li>
+        <li><span class="t-date">Jul 2024</span><span><span class="l-en">Joined the System Hybrid Simulation team (Tsinghua Sichuan Energy Internet Research Institute) developing C++/CUDA solver kernels for DJET.</span><span class="l-zh">加入清华大学四川能源互联网研究院系统混合仿真团队，负责 DJET 平台 C++/CUDA 求解器算子研发。</span></span></li>
+        <li><span class="t-date">Aug 2023</span><span><span class="l-en">Won two National First Prizes (Connect Five &amp; Connect Six) and a National Second Prize (Mahjong) at the 17th CAAI China Computer Games Championship.</span><span class="l-zh">随队在第十七届 CAAI 中国计算机博弈锦标赛中获五子棋、六子棋两项全国一等奖及麻将全国二等奖。</span></span></li>
       </ul>
-      <p><a class="btn-link" href="{{ "/research/" | relURL }}">Research statement ›</a></p>
     </div>
 
-    <div class="ac-section">
-      <h2 class="ac-h2">News</h2>
-      <ul class="ac-news">
-        {{- range $d.news }}
-        <li><span class="ac-news-date">{{ .date }}</span><span>{{ .text }}</span></li>
-        {{- end }}
-      </ul>
-    </div>
-  </div>
-</section>
-
-<section class="section surface-tinted">
-  <div class="container-wide">
-    <div class="section-row-head">
-      <h2 class="ac-h2">Selected research and projects</h2>
-      <a class="btn-link" href="{{ "/projects/" | relURL }}">All projects ›</a>
-    </div>
-    <div class="ac-grid">
-      {{- range $d.featured }}{{ partial "project-card.html" . }}{{ end }}
-    </div>
-  </div>
-</section>
-
-<section class="section surface-light">
-  <div class="container">
-    <div class="ac-section">
-      <h2 class="ac-h2">Publications</h2>
-      <ol class="ac-pubs">
-        {{- range $d.publications }}
-        <li>{{ .authors | safeHTML }} {{ .title }} <em>{{ .status }}</em></li>
-        {{- end }}
-      </ol>
-    </div>
-    <div class="ac-section">
-      <h2 class="ac-h2">Education</h2>
-      <ul class="ac-edu">
-        {{- range $d.education }}
+    <div class="tab-panel" id="tab-edu">
+      <ul class="timeline">
         <li>
-          <div class="ac-edu-head"><span><strong>{{ .degree }}</strong>, {{ .school }}</span><span class="ac-edu-period">{{ .period }}</span></div>
-          <p class="ac-edu-note">{{ .note }}</p>
+          <span class="t-date">2026 – 2027</span>
+          <span>
+            <span class="l-en"><strong>Master of Artificial Intelligence (Coursework)</strong>, Universiti Malaya, Malaysia (expected Jul 2027)<br>First-semester CGPA <strong>3.96/4.00</strong> &middot; Completed Research Methodology (A+), Intelligent Computation (A), and Robotics &amp; Automation (A-). Master's research project (WQF7023) advised by Dr Zati Hakim Azizul Hasan.</span>
+            <span class="l-zh"><strong>人工智能硕士（授课型）</strong>，马来亚大学（Universiti Malaya），马来西亚（预计 2027 年 7 月毕业）<br>第一学期 CGPA <strong>3.96/4.00</strong> &middot; 已修研究方法论（A+）、智能计算（A）、机器人与自动化（A-）。硕士研究项目（WQF7023）导师：Dr Zati Hakim Azizul Hasan。</span>
+          </span>
         </li>
-        {{- end }}
+        <li>
+          <span class="t-date">2020 – 2024</span>
+          <span>
+            <span class="l-en"><strong>B.Eng. in Software Engineering</strong>, Chongqing Normal University, China<br>Average <strong>85.81/100</strong> &middot; <strong>Outstanding Graduate (2024)</strong>.</span>
+            <span class="l-zh"><strong>软件工程工学学士</strong>，重庆师范大学，中国<br>平均分 <strong>85.81/100</strong> &middot; <strong>2024 届优秀毕业生</strong>。</span>
+          </span>
+        </li>
       </ul>
     </div>
-  </div>
-</section>
+
+    <div class="tab-panel" id="tab-awards">
+      <ul class="timeline">
+        <li><span class="t-date">2024</span><span><span class="l-en"><strong>Outstanding Graduate</strong>, Chongqing Normal University.</span><span class="l-zh"><strong>2024 届优秀毕业生</strong>，重庆师范大学。</span></span></li>
+        <li><span class="t-date">2023</span><span><span class="l-en"><strong>National First Prize</strong>, Connect Five (Gomoku), 17th China Computer Games Championship (CAAI, team award).</span><span class="l-zh"><strong>全国一等奖</strong>（五子棋），第十七届中国计算机博弈锦标赛（中国人工智能学会，团队奖）。</span></span></li>
+        <li><span class="t-date">2023</span><span><span class="l-en"><strong>National First Prize</strong>, Connect Six, 17th China Computer Games Championship (CAAI, team award).</span><span class="l-zh"><strong>全国一等奖</strong>（六子棋），第十七届中国计算机博弈锦标赛（中国人工智能学会，团队奖）。</span></span></li>
+        <li><span class="t-date">2022 &amp; 2023</span><span><span class="l-en"><strong>National Second Prize (&times;2)</strong>, Mahjong, 16th &amp; 17th China Computer Games Championship (CAAI, team awards).</span><span class="l-zh"><strong>全国二等奖（&times;2）</strong>（麻将），第十六届、第十七届中国计算机博弈锦标赛（中国人工智能学会，团队奖）。</span></span></li>
+        <li><span class="t-date">2023 &amp; 2024</span><span><span class="l-en"><strong>Outstanding Individual in Scientific and Technological Innovation</strong>, Chongqing Normal University.</span><span class="l-zh"><strong>科技学术创新先进个人</strong>（连续两年），重庆师范大学，2023 &amp; 2024。</span></span></li>
+        <li><span class="t-date">2021 – 2023</span><span><span class="l-en"><strong>Comprehensive Scholarship</strong>, Chongqing Normal University (awarded in five semesters: Second Class &times;4, Third Class &times;1).</span><span class="l-zh"><strong>综合奖学金（共 5 学期）</strong>，重庆师范大学（二等 &times;4、三等 &times;1），2021 – 2023。</span></span></li>
+      </ul>
+    </div>
+  </section>
+</div>
 {{- end -}}
