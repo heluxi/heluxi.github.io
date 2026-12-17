@@ -1,0 +1,25 @@
+{{- define "main" -}}
+<div class="prose-wrap">
+  <div class="page-header">
+    <div class="page-eyebrow">
+      <span class="l-en">{{ .Params.status }}</span>
+      <span class="l-zh">{{ .Params.statusZh | default .Params.status }}</span>
+    </div>
+    <h1 class="page-title">
+      <span class="l-en">{{ .Title }}</span>
+      <span class="l-zh">{{ .Params.titleZh | default .Title }}</span>
+    </h1>
+  </div>
+
+  <article class="prose-body">
+    {{ .Content }}
+  </article>
+
+  <p style="margin-top: 24px; font-weight: 600;">
+    <a href="{{ "/projects/" | relURL }}">
+      <span class="l-en">&lsaquo; Back to Projects</span>
+      <span class="l-zh">&lsaquo; 返回项目列表</span>
+    </a>
+  </p>
+</div>
+{{- end -}}

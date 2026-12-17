@@ -113,7 +113,7 @@ CAPG has two layers. **Information-state corrections** act only when reports are
 
 ## 8. Reproducibility
 
-Every study used a frozen code version with a SHA-256 manifest, and results were checked by replaying runs. The code repository is currently private and will be released with the publication.
+Every study used a frozen code version with a SHA-256 manifest, and results were checked by replaying runs. The code repository is currently private; code availability will be determined in consultation with my supervisor.
 
 ## 9. Status
 

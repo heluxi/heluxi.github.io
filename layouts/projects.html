@@ -58,12 +58,15 @@
             <span class="l-zh"><span class="pill-tag team">团队项目</span> 马来亚大学 WQF7010 机器人与自动化 &middot; 2026.04 – 2026.06</span>
           </div>
           <p class="paper-desc">
-            <span class="l-en">Integrated 5-node ROS Noetic package (<code>sign_language</code>) on a Jupiter Robot Juno2 (Ubuntu 20.04) covering seven Malaysian Sign Language words: <code>/usb_cam</code> &rarr; <code>/msl_detector</code> (MediaPipe 21 landmarks, 3-block Conv3D, 8-frame majority voting) &rarr; <code>/msl_sound</code> (12-frame debounce, 2.0 s cooldown, Malay .wav / Festival TTS) plus reverse <code>/msl_voice_to_text</code> (ms-MY speech / optional Vosk offline fallback) overlaying spoken responses on the robot HUD.</span>
-            <span class="l-zh">在实体 Jupiter Robot Juno2 服务机器人（Ubuntu 20.04 / ROS Noetic）上部署完整 5 节点双向交互 ROS 包（<code>sign_language</code>），支持 7 个马来西亚手语高频词：正向由 <code>/usb_cam</code> 经 <code>/msl_detector</code>（MediaPipe 21 关键点 + 3 层 Conv3D + 8 帧平滑）驱动 <code>/msl_sound</code>（12 帧确认 + 2.0 秒冷却，播放马来语 .wav/TTS），反向由 <code>/msl_voice_to_text</code>（马来语/Vosk 离线）将语音回复叠加显示到实时画面。</span>
+            <span class="l-en">Built and deployed a real-time bidirectional human-robot interaction system on a physical Jupiter Robot Juno2 (ROS Noetic) covering seven daily Malaysian Sign Language words: visual hand-landmark perception translates sign gestures into spoken Malay feedback, while a reverse speech-to-text loop overlays spoken replies on the robot's live HUD.</span>
+            <span class="l-zh">在实体 Jupiter Robot Juno2 服务机器人（ROS Noetic）上部署面向 7 个马来西亚手语高频词的双向人机交互系统：正向通过手部关键点视觉感知将手语转为马来语语音播报，反向将现场语音识别并叠加显示到实时画面。</span>
           </p>
           <div class="role-note">
-            <span class="l-en"><strong>My role:</strong> Implemented 10-frame landmark sequence augmentation (rotation, scale, translation), trained and exported the TF 2.13-compatible 3D CNN model (<code>msl_3dcnn.h5</code>), conducted on-robot debugging and testing on Juno2, and authored the problem analysis and ROS architecture sections.</span>
-            <span class="l-zh"><strong>个人贡献：</strong>实现基于静态图像的 10 帧关键点时序增强（旋转/缩放/平移），训练并导出适配 ROS 的 TF 2.13 3D CNN 模型（<code>msl_3dcnn.h5</code>），完成 Juno2 实体机器人上机调试与测试，并撰写报告的问题分析与 ROS 架构设计章节。</span>
+            <span class="l-en"><strong>My role:</strong> Implemented 10-frame MediaPipe landmark augmentation, trained and exported the 3D CNN model for ROS Noetic deployment, conducted on-robot debugging on Juno2, and authored the problem analysis and ROS architecture design.</span>
+            <span class="l-zh"><strong>个人贡献：</strong>实现 MediaPipe 10 帧关键点时序增强、训练并导出适配 ROS Noetic 的 3D CNN 模型、完成 Juno2 实体机器人上机调试与测试，并撰写报告的问题分析与 ROS 架构设计章节。</span>
+          </div>
+          <div class="paper-links">
+            <a href="{{ "/projects/juno2/" | relURL }}"><span class="l-en">Project page &rsaquo;</span><span class="l-zh">项目专题页 &rsaquo;</span></a>
           </div>
         </div>
       </article>
@@ -206,8 +209,8 @@
 
     <div class="compact-strip">
       <div>
-        <span class="l-en"><strong>Searching for a Moving Target</strong> <em>(WQF7003 Intelligent Computation, Pair Project, May 2026)</em> — Modified binary search tracking an upper bound on an unknown target step (1–200) so the moving target cannot escape the search interval; implemented the client by hand without AI coding assistants.</span>
-        <span class="l-zh"><strong>移动目标搜索算法</strong><em>（WQF7003 智能计算，两人组，2026.05）</em> — 针对未知步长（1–200）的移动目标设计改进二分搜索并追踪上界以防止目标逃逸；禁用 AI 编程下独立手写完成客户端实现。</span>
+        <span class="l-en"><strong>Searching for a Moving Target</strong> <em>(WQF7003 Intelligent Computation, Pair Project, May 2026)</em> — Modified binary search tracking an upper bound on an unknown target step (1–200) so the moving target cannot escape the search interval; designed the search strategy and implemented the client.</span>
+        <span class="l-zh"><strong>移动目标搜索算法</strong><em>（WQF7003 智能计算，两人组，2026.05）</em> — 针对未知步长（1–200）的移动目标设计改进二分搜索并追踪上界以防止目标逃逸；负责搜索策略设计与客户端实现。</span>
       </div>
       <div>
         <span class="l-en"><strong>Linux HTTP Server &amp; POSIX Thread Pool (2023)</strong> — Lightweight multithreaded C/C++ HTTP server and custom POSIX thread pool for concurrent Linux socket connections: <a href="https://github.com/heluxi/Webserver" target="_blank" rel="noopener noreferrer">github.com/heluxi/Webserver &nearr;</a></span>

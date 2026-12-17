@@ -4,66 +4,119 @@
     <div class="page-eyebrow"><span class="l-en">Research Vision &amp; Trajectory</span><span class="l-zh">研究愿景与路线</span></div>
     <h1 class="page-title"><span class="l-en">Research</span><span class="l-zh">研究方向</span></h1>
     <p class="page-lead">
-      <span class="l-en">Embodied AI, autonomous decision-making, and multi-robot coordination under delayed, incomplete, and uncertain information.</span>
-      <span class="l-zh">面向不确定、延迟与非完整信息环境的具身智能、自主决策与多机器人协同研究。</span>
+      <span class="l-en">Embodied AI, autonomous decision-making, multi-robot systems, and physical robotics in uncertain real-world environments.</span>
+      <span class="l-zh">面向不确定真实环境的具身智能、自主决策、多机器人协同与实体机器人研究。</span>
     </p>
   </div>
 
   <div class="prose-body" style="max-width: 820px;">
     <div class="l-en">
       <h2>Research vision</h2>
-      <p>I am interested in how autonomous robots perceive, learn, make decisions, and coordinate reliably in real-world environments where observations and communication are delayed, noisy, or incomplete.</p>
-      <p>In my master's research at Universiti Malaya, I studied a concrete instance of this question: how communication delay and packet loss bias role assignment and guidance in multi-robot cooperative beacon search. I designed a two-layer receiver-side correction framework (CAPG) evaluated in six frozen-protocol prospective simulation studies. Alongside this work, my hands-on deployment of a bidirectional ROS Noetic sign-language interaction system on a physical service robot (Juno2) and my background in C++/CUDA numerical simulation motivate my long-term goal of bridging rigorous algorithmic reasoning with physical embodied systems.</p>
+      <p>I am interested in how autonomous robots perceive, learn, make decisions, and interact reliably in uncertain real-world environments. My background combines algorithmic research in multi-robot cooperative search, hands-on ROS deployment on a physical service robot, and high-performance C++/CUDA numerical simulation.</p>
+      <p>In my master's research at Universiti Malaya, I investigate a concrete decision-making challenge: how communication delay and packet loss bias role assignment and guidance in multi-robot search, leading to a two-layer receiver-side correction framework (CAPG) evaluated under frozen-protocol prospective studies. Looking toward PhD study, I aim to broaden this foundation across robot learning, autonomous decision-making, and physical robot systems.</p>
 
-      <h2>Future directions</h2>
-      <ul>
-        <li><strong>Embodied AI &amp; robot learning.</strong> Moving beyond hand-crafted delay corrections toward learned policies (e.g., multi-agent reinforcement learning and visuomotor imitation learning) that explicitly handle observation latency and partial state information.</li>
-        <li><strong>Sim-to-real &amp; physical robotics.</strong> Extending multi-robot coordination algorithms to range-limited networks, heterogeneous teams, ROS 2/Gazebo physics validation, and physical robot platforms.</li>
-        <li><strong>Scalable &amp; reproducible simulation.</strong> GPU-parallel simulation and frozen-protocol replayable evaluation pipelines for systematic robotics benchmarking.</li>
-      </ul>
+      <h2>Future research interests</h2>
+      <p>While my current research evidence centres on communication-aware multi-robot search and physical service-robot perception, I am actively exploring PhD directions across four interconnected areas:</p>
     </div>
 
     <div class="l-zh">
       <h2>研究愿景</h2>
-      <p>我关注自主机器人如何在观测与通信存在延迟、噪声与缺失的真实环境中实现稳健的感知、学习、决策与协同。</p>
-      <p>在马来亚大学的硕士研究中，我围绕这一核心问题切入了一个具体场景：通信延迟与丢包如何在多机器人协同信标搜索中导致角色自排序偏差与引导失效，并设计了在六项冻结协议前瞻性仿真研究中完成验证的双层接收端修正框架（CAPG）。与此同时，在实体服务机器人（Juno2）上部署双向 ROS Noetic 手语交互系统的实践，以及此前 C++/CUDA 大规模数值仿真工程背景，共同支撑我将严谨算法推理推向真实具身机器人系统的长期研究目标。</p>
+      <p>我关注自主机器人如何在充满不确定性的真实环境中实现稳健的感知、学习、决策与人机/多机交互。我的训练背景结合了多机器人协同搜索的算法研究、实体服务机器人的 ROS 部署实践，以及大规模 C++/CUDA 数值仿真工程经验。</p>
+      <p>在马来亚大学的硕士研究中，我围绕一个具体决策问题展开探索：通信延迟与丢包如何扭曲多机器人搜索中的角色自排序与引导行为，并提出了经冻结协议前瞻性研究验证的双层接收端修正框架（CAPG）。面向博士阶段，我希望将这一算法与系统基础拓展至更广泛的机器人学习、自主决策与实体机器人领域。</p>
 
-      <h2>未来探索方向</h2>
-      <ul>
-        <li><strong>具身智能与机器人学习：</strong>从手工设计延迟纠偏走向可学习策略（如显式处理观测时延与非完整状态的多智能体强化学习与视觉运动示教学习）。</li>
-        <li><strong>从仿真走向实体机器人：</strong>将多机器人协同算法拓展至通信距离受限网络、异构团队、ROS 2/Gazebo 物理仿真验证以及实体机器人平台。</li>
-        <li><strong>可扩展与可复现仿真底座：</strong>结合 GPU 并行仿真与冻结协议可重放评估管线，建立高可信的机器人算法基准测试流程。</li>
-      </ul>
+      <h2>博士阶段开放研究兴趣</h2>
+      <p>在保持当前实证边界清晰的前提下，我面向博士研究保持开放的学术探索，重点关注以下四个相互关联的方向：</p>
+    </div>
+  </div>
+
+  <div class="sub-projects" style="margin-bottom: 28px;">
+    <div class="axis-card">
+      <div class="axis-kicker"><span class="l-en">01 · Learning</span><span class="l-zh">01 · 机器人学习</span></div>
+      <h3><span class="l-en">Embodied AI &amp; Robot Learning</span><span class="l-zh">具身智能与机器人学习</span></h3>
+      <p>
+        <span class="l-en">Skill acquisition, reinforcement learning, imitation learning from demonstrations, and adaptive policy generalisation across tasks and environments.</span>
+        <span class="l-zh">技能获取、强化学习、示教模仿学习以及策略在跨任务与真实环境中的自适应泛化。</span>
+      </p>
+    </div>
+    <div class="axis-card">
+      <div class="axis-kicker"><span class="l-en">02 · Autonomy</span><span class="l-zh">02 · 自主决策</span></div>
+      <h3><span class="l-en">Autonomous Decision-Making</span><span class="l-zh">自主感知、规划与控制决策</span></h3>
+      <p>
+        <span class="l-en">Perception-to-action pipelines, sequential planning, control, and robust decision-making under partial observability or noisy feedback.</span>
+        <span class="l-zh">从感知到行动的闭环决策、序贯规划、控制以及非完整观测与噪声反馈下的稳健决策。</span>
+      </p>
+    </div>
+    <div class="axis-card">
+      <div class="axis-kicker"><span class="l-en">03 · Coordination</span><span class="l-zh">03 · 多机协同</span></div>
+      <h3><span class="l-en">Multi-Robot &amp; Multi-Agent Systems</span><span class="l-zh">多机器人与多智能体系统</span></h3>
+      <p>
+        <span class="l-en">Decentralized cooperation, role allocation, and distributed intelligence under range-limited, intermittent, or delayed communication.</span>
+        <span class="l-zh">去中心化协作、角色分工以及受限、间歇或延迟通信环境下的分布式群体智能。</span>
+      </p>
+    </div>
+    <div class="axis-card">
+      <div class="axis-kicker"><span class="l-en">04 · Deployment</span><span class="l-zh">04 · 实体与虚实迁移</span></div>
+      <h3><span class="l-en">Physical Robotics &amp; Sim-to-Real</span><span class="l-zh">实体机器人部署与 Sim-to-Real</span></h3>
+      <p>
+        <span class="l-en">ROS-based robotic systems, assistive human-robot interaction, GPU-accelerated simulation, and systematic validation from simulation to physical platforms.</span>
+        <span class="l-zh">基于 ROS 的机器人系统集成、辅助型人机交互、高性能仿真以及从仿真到真实物理平台的系统验证。</span>
+      </p>
     </div>
   </div>
 
   <section style="padding-top: 8px;">
     <div class="sec-head">
-      <h2 class="sec-title"><span class="l-en">Current Research Project</span><span class="l-zh">当前硕士核心研究</span></h2>
+      <h2 class="sec-title"><span class="l-en">Current Research &amp; Physical Robotics Work</span><span class="l-zh">当前科研与实体机器人实践</span></h2>
     </div>
-    <article class="paper-row warm-featured">
-      <div class="paper-thumb" data-zoom-src="{{ "images/capg-problem.svg" | relURL }}" data-zoom-title="CAPG: Communication-Aware Multi-Robot Search">
-        <img src="{{ "images/capg-problem.svg" | relURL }}" alt="CAPG diagram">
-        <span class="zoom-hint"><span class="l-en">Zoom</span><span class="l-zh">放大</span></span>
-      </div>
-      <div>
-        <div class="paper-title">
-          <span class="l-en">Communication-Aware Potential Guidance (CAPG)</span>
-          <span class="l-zh">面向通信延迟下多机器人协同搜索的通信感知势能引导方法（CAPG）</span>
+    <div class="paper-list">
+      <article class="paper-row warm-featured">
+        <div class="paper-thumb" data-zoom-src="{{ "images/capg-problem.svg" | relURL }}" data-zoom-title="CAPG: Communication-Aware Multi-Robot Search">
+          <img src="{{ "images/capg-problem.svg" | relURL }}" alt="CAPG diagram">
+          <span class="zoom-hint"><span class="l-en">Zoom</span><span class="l-zh">放大</span></span>
         </div>
-        <div class="paper-meta">
-          <span class="l-en"><span class="pill-tag">In Progress</span> WQF7023 AI Research Project, Universiti Malaya &middot; Advised by Dr Zati Hakim Azizul Hasan</span>
-          <span class="l-zh"><span class="pill-tag">进行中</span> 马来亚大学 WQF7023 人工智能研究项目 &middot; 导师：Dr Zati Hakim Azizul Hasan</span>
+        <div>
+          <div class="paper-title">
+            <span class="l-en">Communication-Aware Potential Guidance (CAPG)</span>
+            <span class="l-zh">面向通信延迟下多机器人协同搜索的通信感知势能引导方法（CAPG）</span>
+          </div>
+          <div class="paper-meta">
+            <span class="l-en"><span class="pill-tag">In Progress</span> WQF7023 AI Research Project, Universiti Malaya &middot; Advised by Dr Zati Hakim Azizul Hasan</span>
+            <span class="l-zh"><span class="pill-tag">进行中</span> 马来亚大学 WQF7023 人工智能研究项目 &middot; 导师：Dr Zati Hakim Azizul Hasan</span>
+          </div>
+          <p class="paper-desc">
+            <span class="l-en">Two-layer receiver-side corrections (information-state layer + role-search layer) for role-based particle swarm multi-robot search under delayed and lossy channels, leaving message contents and transmission schedules unchanged.</span>
+            <span class="l-zh">面向延迟与丢包信道下的分工粒子群多机器人搜索，提出不改变消息内容与发送节拍的双层接收端修正机制（信息状态层 + 角色搜索层）。</span>
+          </p>
+          <div class="paper-links">
+            <a href="{{ "/research/capg/" | relURL }}"><span class="l-en">Read full CAPG project page &rsaquo;</span><span class="l-zh">阅读 CAPG 完整研究专题页 &rsaquo;</span></a>
+          </div>
         </div>
-        <p class="paper-desc">
-          <span class="l-en">Two-layer receiver-side corrections (information-state layer + role-search layer) for role-based particle swarm multi-robot search under delayed and lossy channels, leaving message contents and transmission schedules unchanged.</span>
-          <span class="l-zh">面向延迟与丢包信道下的分工粒子群多机器人搜索，提出不改变消息内容与发送节拍的双层接收端修正机制（信息状态层 + 角色搜索层）。</span>
-        </p>
-        <div class="paper-links">
-          <a href="{{ "/research/capg/" | relURL }}"><span class="l-en">Read full CAPG project page &rsaquo;</span><span class="l-zh">阅读 CAPG 完整研究专题页 &rsaquo;</span></a>
+      </article>
+
+      <article class="paper-row">
+        <div class="paper-thumb" data-zoom-src="{{ "images/juno2-robot.svg" | relURL }}" data-zoom-title="Juno2 Bidirectional ROS Noetic HRI Pipeline">
+          <img src="{{ "images/juno2-robot.svg" | relURL }}" alt="Juno2 ROS pipeline">
+          <span class="zoom-hint"><span class="l-en">Zoom</span><span class="l-zh">放大</span></span>
         </div>
-      </div>
-    </article>
+        <div>
+          <div class="paper-title">
+            <span class="l-en">Bidirectional Malaysian Sign Language HRI System on Juno2 (ROS Noetic)</span>
+            <span class="l-zh">基于 Juno2 实体服务机器人的双向马来西亚手语人机交互系统（ROS Noetic）</span>
+          </div>
+          <div class="paper-meta">
+            <span class="l-en"><span class="pill-tag team">Team Project</span> WQF7010 Robotics and Automation, Universiti Malaya &middot; Physical Service Robot</span>
+            <span class="l-zh"><span class="pill-tag team">团队项目</span> 马来亚大学 WQF7010 机器人与自动化 &middot; 实体服务机器人</span>
+          </div>
+          <p class="paper-desc">
+            <span class="l-en">End-to-end bidirectional sign-to-speech and speech-to-text ROS Noetic deployment on a physical Jupiter Robot Juno2, combining MediaPipe hand-landmark augmentation, 3D CNN recognition, and on-robot HRI debugging.</span>
+            <span class="l-zh">在实体 Jupiter Robot Juno2 上完成“手语转语音 + 语音转文字屏显”双向 ROS Noetic 系统部署，结合 MediaPipe 关键点增强、3D CNN 分类与实体机器人调试。</span>
+          </p>
+          <div class="paper-links">
+            <a href="{{ "/projects/juno2/" | relURL }}"><span class="l-en">Read Juno2 project page &rsaquo;</span><span class="l-zh">阅读 Juno2 完整专题页 &rsaquo;</span></a>
+          </div>
+        </div>
+      </article>
+    </div>
   </section>
 
   <section style="padding-top: 8px;">
